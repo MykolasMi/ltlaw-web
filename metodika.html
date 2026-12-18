@@ -5,9 +5,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metodika – ltlaw</title>
-<meta name="description" content="Kaip ieškojome klaidų Lietuvos įstatymuose: iš kur paėmėme tekstus, kaip juos du kartus skaitė dirbtinis intelektas, ką tikrino programa ir kaip kiekvieną jo pastebėjimą tikrinome dar vienu būdu.">
+<meta name="description" content="Kaip ieškojome klaidų Lietuvos įstatymuose: kokias klaidų rūšis surašėme iš anksto, ką tikrino programa, ko ieškojo dirbtinis intelektas ir kaip rastas vietas tikrinome dar kartą.">
 <meta property="og:title" content="Kaip ieškojome klaidų Lietuvos įstatymuose – ltlaw">
-<meta property="og:description" content="Kaip ieškojome klaidų Lietuvos įstatymuose: iš kur paėmėme tekstus, kaip juos du kartus skaitė dirbtinis intelektas, ką tikrino programa ir kaip kiekvieną jo pastebėjimą tikrinome dar vienu būdu.">
+<meta property="og:description" content="Kaip ieškojome klaidų Lietuvos įstatymuose: kokias klaidų rūšis surašėme iš anksto, ką tikrino programa, ko ieškojo dirbtinis intelektas ir kaip rastas vietas tikrinome dar kartą.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -317,6 +317,13 @@
   details.more .in h4:first-child { margin-top: 0; }
   code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; background: rgba(0, 0, 0, .05); padding: .05em .3em; border-radius: 4px; overflow-wrap: anywhere; }
   code.hash { word-break: break-all; }
+  table.types { width: 100%; margin-top: 1.9rem; border-collapse: collapse; font-size: .97rem; line-height: 1.42; }
+  table.types th { padding: 0 1rem .6rem 0; border-bottom: 1px solid var(--ink); text-align: left; font-size: .88rem; font-weight: 400; color: #555a60; }
+  table.types td { padding: .75rem 1rem .75rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.types td:first-child { width: 10.5rem; font-weight: 500; color: var(--ink); }
+  table.types td:nth-child(3) { width: 7.5rem; color: #3a3d40; }
+  table.types th:last-child, table.types td:last-child { padding-right: 0; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  table.types + p { margin-top: 1.75rem; }
   table.cls { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.4; }
   table.cls td { padding: .42rem .75rem .42rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
   table.cls td:first-child { width: 4.4rem; white-space: nowrap; font-weight: 500; color: var(--ink); }
@@ -373,6 +380,13 @@
     .prose > p { font-size: 1.02rem; }
     .flow .pair, .flow .trio, .groups { grid-template-columns: minmax(0, 1fr); }
     table.cls td:first-child { width: 3.5rem; }
+    table.types thead { display: none; }
+    table.types tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+    table.types td, table.types td:first-child, table.types td:nth-child(3) { width: auto; padding: 0; border: 0; }
+    table.types td:nth-child(2) { grid-area: 2 / 1 / 3 / 3; }
+    table.types td:nth-child(3) { grid-area: 3 / 1 / 4 / 3; font-size: .9rem; color: #6b7075; }
+    table.types td:last-child { grid-area: 1 / 2; }
+    table.types td:nth-child(3)::before { content: "Kas ieškojo: "; }
   }
 </style>
 </head>
@@ -415,19 +429,20 @@
   <!-- Title -->
   <section class="page-head">
     <div class="read">
-      <h1 class="rv">Kaip ieškojome klaidų <span class="fade">ir kaip <span class="ink under" style="--d:.5s">tikrinome<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7 C 50 2, 90 11, 130 6 S 185 5, 198 8"/></svg></span> tai, ką rado dirbtinis intelektas</span></h1>
-      <p class="lead">Šiame puslapyje aprašyta, iš kur paėmėme tekstus, kaip juos skaitė dirbtinis intelektas, ką tikrino programa ir kaip kiekvieną radinį tikrinome antrą kartą. Viską galite patikrinti patys.</p>
-      <p class="by">Parengė <a href="./#mes">Andrius Viljamas Gontier ir Mykolas Miškinis</a>. Radiniai surinkti iki 2026 m. gruodžio 17 d.</p>
+      <h1 class="rv">Kaip ieškojome klaidų <span class="fade">ir kaip <span class="ink under" style="--d:.5s">tikrinome<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7 C 50 2, 90 11, 130 6 S 185 5, 198 8"/></svg></span>, ką radome</span></h1>
+      <p class="lead">Pirmiausia surašėme, kokių klaidų ieškosime. Tada jų ieškojome visuose galiojančiuose įstatymuose, o rastas vietas tikrinome dar kartą. Čia aprašyta, kaip tai darėme ir kiek mūsų metodas klysta.</p>
+      <p class="by">Parengė <a href="./#mes">Andrius Viljamas Gontier ir Mykolas Miškinis</a>. Klaidos surinktos iki 2026 m. gruodžio 17 d.</p>
       <nav class="toc" aria-label="Turinys">
         <p>Turinys</p>
         <ol>
           <li><a href="#trumpai">Ką padarėme</a></li>
-          <li><a href="#tekstai">Kokius tekstus skaitėme</a></li>
-          <li><a href="#di">Kaip skaitė dirbtinis intelektas</a></li>
-          <li><a href="#programa">Kaip programa tikrino nuorodas</a></li>
+          <li><a href="#tekstai">Kokius tekstus tikrinome</a></li>
+          <li><a href="#rusys">Kokių klaidų ieškojome</a></li>
+          <li><a href="#programa">Ką tikrino programa</a></li>
+          <li><a href="#di">Ko ieškojo dirbtinis intelektas</a></li>
           <li><a href="#taisykles">Kodėl taisykles užrakinome iš anksto</a></li>
-          <li><a href="#tikrinimas">Kaip tikrinome radinius</a></li>
-          <li><a href="#grupes">Ką reiškia trys grupės</a></li>
+          <li><a href="#tikrinimas">Kaip tikrinome, ką radome</a></li>
+          <li><a href="#grupes">Kiek patikimos rastos klaidos</a></li>
           <li><a href="#nepatikrinta">Ko dar nepatikrinome</a></li>
           <li><a href="#patys">Kaip pasitikrinti patiems</a></li>
         </ol>
@@ -438,27 +453,27 @@
   <!-- 1. In short -->
   <section class="sec grey" id="trumpai">
     <div class="read prose">
-      <h2 class="h2">Ką padarėme? <span class="fade">Pirmiausia trumpai, o smulkmenas rasite žemiau.</span></h2>
-      <p>Paėmėme visus 908 galiojančius Lietuvos įstatymus ir kodeksus iš oficialaus Teisės aktų registro. Dirbtinis intelektas (toliau – DI) kiekvieną jų perskaitė nuo pradžios iki galo du kartus ir pažymėjo vietas, kurios atrodė klaidingos.</p>
-      <p>Be to, programa patikrino 164&nbsp;970 kitų galiojančių teisės aktų: Vyriausybės nutarimų, ministrų įsakymų, kitų institucijų ir savivaldybių aktų. Ji žiūrėjo, ar įstatymo straipsnis, į kurį jie rodo, tikrai yra.</p>
-      <p>DI žodžiu netikėjome. Kiekvieną jo pastebėjimą tikrinome dar vienu būdu: jį perskaitė antras DI skaitytojas, jį patikrino programa, kuri nieko nespėlioja, arba jį palyginome su oficialiu tekstu.</p>
-      <p>Taip pažymėjome 13&nbsp;488 vietas, kur gali būti klaida. Jas suskirstėme į tris grupes pagal tai, kaip gerai jos patikrintos.</p>
+      <h2 class="h2">Ką padarėme? <span class="fade">Surašėme klaidų rūšis ir jų ieškojome visuose įstatymuose.</span></h2>
+      <p>Iš oficialaus Teisės aktų registro paėmėme visus 908 galiojančius Lietuvos įstatymus ir kodeksus. Prie jų pridėjome dar 164&nbsp;970 kitų galiojančių teisės aktų: Vyriausybės nutarimų, ministrų įsakymų, kitų institucijų ir savivaldybių aktų.</p>
+      <p>Prieš pradėdami surašėme, ką laikysime klaida. Pavyzdžiui, nuorodą į panaikintą straipsnį, dvi viena kitai prieštaraujančias taisykles arba datą, kurios kalendoriuje nėra.</p>
+      <p>Dalį rūšių tiksliai patikrina programa: ar nurodytas straipsnis yra, ji sužino palyginusi tekstą su registro duomenimis. Kitoms reikia suprasti sakinio prasmę, todėl jų ieškojo dirbtinis intelektas (toliau – DI). Programa rado 6&nbsp;774 vietas, DI – 6&nbsp;714.</p>
+      <p>Iš viso tai 13&nbsp;488 galimos klaidos. Prie kiekvienos parašyta, kiek ji patikima.</p>
     </div>
     <div class="wide">
       <ol class="flow" aria-label="Kaip ėjo darbas">
-        <li>
-          <div class="box"><b>Oficialūs tekstai</b><span>908 įstatymai iš e-tar.lt ir 164&nbsp;970 kitų teisės aktų iš registro atvirų duomenų</span></div>
+        <li class="pair">
+          <div class="box"><b>Klaidų rūšys</b><span>Surašytos prieš pradedant ieškoti</span></div>
+          <div class="box"><b>Oficialūs tekstai</b><span>908 įstatymai ir 164&nbsp;970 kitų teisės aktų iš Teisės aktų registro</span></div>
         </li>
         <li class="pair">
-          <div class="box"><small>Įstatymai</small><b>DI perskaito kiekvieną įstatymą du kartus</b><span>Iš viso 8&nbsp;381 pranešimas apie galimą klaidą</span></div>
-          <div class="box"><small>Kiti teisės aktai</small><b>Programa patikrina nuorodas</b><span>Ar straipsnis, į kurį rodoma, yra ir ar buvo, kai aktas priimtas</span></div>
-        </li>
-        <li class="pair">
-          <div class="box"><b>Antras DI skaitytojas</b><span>Perskaito visą straipsnį ir atsako, ar tai klaida</span></div>
-          <div class="box"><b>DI skaitytojas</b><span>Perskaito programos rastas vietas kartu su cituojamu straipsniu</span></div>
+          <div class="box"><b>Programa tikrina nuorodas</b><span>Ir datas, numerius, pakeitimus: visuose įstatymuose ir kituose aktuose</span></div>
+          <div class="box"><b>DI ieško prasmės klaidų</b><span>Visuose 908 įstatymuose, du kartus nuo pradžios iki galo</span></div>
         </li>
         <li>
-          <div class="box"><b>Svarbiausius palyginame su oficialiu tekstu</b><span>E-tar tekstas ir registro duomenys</span></div>
+          <div class="box"><b>Antra patikra</b><span>DI iš naujo įvertina rastą vietą, matydamas visą straipsnį ir tai, į ką jis rodo</span></div>
+        </li>
+        <li>
+          <div class="box"><b>Sulyginimas su oficialiu tekstu</b><span>Svarbiausias vietas stipresnis DI modelis palygina su e-tar tekstu ir registro duomenimis</span></div>
         </li>
         <li class="trio">
           <div class="box c-ok"><b>613</b><span>Patikrinta</span></div>
@@ -472,9 +487,9 @@
   <!-- 2. Texts -->
   <section class="sec plain" id="tekstai">
     <div class="read prose">
-      <h2 class="h2">Kokius tekstus skaitėme? <span class="fade">Tik oficialius, iš Teisės aktų registro.</span></h2>
-      <p>Skaitėme 908 galiojančius įstatymus ir kodeksus, iš viso 7&nbsp;443&nbsp;288 žodžius, maždaug 30&nbsp;000 puslapių po 250 žodžių. Keičiančių ir ratifikavimo įstatymų neėmėme. Tekstus parsisiuntėme iš Teisės aktų registro svetainės e-tar.lt 2026 m. gruodžio 11–13 d.</p>
-      <p>Skaitėme suvestines redakcijas. Suvestinė redakcija yra įstatymo tekstas, į kurį jau sudėti visi iki tos dienos padaryti pakeitimai. Ją ir skaito beveik visi. Kiekvienas radinys teisingas tai redakcijai, kurią skaitėme. Jei įstatymas po to pakeistas, klaidos jau gali nebebūti.</p>
+      <h2 class="h2">Kokius tekstus tikrinome? <span class="fade">Tik oficialius, iš Teisės aktų registro.</span></h2>
+      <p>Tikrinome 908 galiojančius įstatymus ir kodeksus, iš viso 7&nbsp;443&nbsp;288 žodžius, maždaug 30&nbsp;000 puslapių po 250 žodžių. Keičiančių ir ratifikavimo įstatymų neėmėme. Tekstus parsisiuntėme iš Teisės aktų registro svetainės e-tar.lt 2026 m. gruodžio 11–13 d.</p>
+      <p>Tikrinome suvestines redakcijas. Suvestinė redakcija yra įstatymo tekstas, į kurį jau sudėti visi iki tos dienos padaryti pakeitimai. Ją ir skaito beveik visi. Kiekviena klaida nurodyta toje redakcijoje, kurią tikrinome. Jei įstatymas po to pakeistas, klaidos jau gali nebebūti.</p>
       <p>Kitų 164&nbsp;970 teisės aktų tekstus paėmėme iš registro atvirų duomenų (data.gov.lt) kopijos, padarytos 2026 m. gruodžio 15 d. Tai Vyriausybės nutarimai, ministrų įsakymai, kitų valstybės institucijų ir savivaldybių aktai. Seimo nutarimų ir keičiančių aktų čia neėmėme.</p>
       <p>Ankstesnes įstatymų redakcijas ėmėme iš e-tar.lt ir registro atvirų duomenų. Iš jų matyti, kada nuoroda sugedo. ES aktų datas tikrinome EUR-Lex svetainėje.</p>
       <p>Kiekvienam parsiųstam puslapiui įrašėme jo skaitmeninį atspaudą (SHA-256). Pagal jį galima patikrinti, kad tekstas po parsiuntimo nepakeistas.</p>
@@ -491,36 +506,37 @@
     </div>
   </section>
 
-  <!-- 3. AI reading -->
-  <section class="sec plain" id="di">
+  <!-- 3. The types, written down first -->
+  <section class="sec plain" id="rusys">
     <div class="read prose">
-      <h2 class="h2">Kaip skaitė dirbtinis intelektas? <span class="fade">Du kartus visą tekstą, o kiekvieną jo pastabą dar perskaitė antras skaitytojas.</span></h2>
-      <p>Žmogui perskaityti 7,4 milijono žodžių įstatymų teksto prireiktų mėnesių. DI tai padaro daug greičiau, bet gali ir suklysti. Todėl DI naudojome kaip pirmąjį skaitytoją, kuris randa įtartinas vietas, o ne kaip teisėją, kuris sprendžia.</p>
-      <p>DI skaitė kiekvieną įstatymą nuo pirmo iki paskutinio straipsnio ir užrašė vietas, kurios atrodė klaidingos. Pavyzdžiui, nuorodą į straipsnį, kurio nėra, dvi viena kitai prieštaraujančias taisykles, iškraipytą žodį ar nesutampančius skaičius. Ilgus įstatymus dalijome į dalis ties straipsnių riba, o prie kiekvienos dalies pridėjome straipsnius, į kuriuos ji rodo.</p>
-      <p>Paskui visus 908 įstatymus perskaitėme dar kartą, iš naujo. Antrą kartą DI nežinojo, ką rado pirmą kartą. Jei abu skaitymai rado tą pačią klaidą toje pačioje vietoje, tai stipresnis ženklas. Sąraše tokie radiniai pažymėti žyma „rado abi paieškos“.</p>
-      <p>Abu skaitymai kartu davė 8&nbsp;381 pranešimą apie galimą klaidą. Kiekvieną jų perskaitė antras DI skaitytojas. Jis matė visą straipsnį ir straipsnius, į kuriuos rodoma, ir turėjo atsakyti, ar tai klaida, ne klaida, ar neaišku. Visą straipsnį rodėme todėl, kad iš vieno sakinio dažnai neįmanoma pasakyti, ar tai klaida.</p>
-      <p>DI gali suklysti į abi puses: pavadinti klaida tai, kas nėra klaida, ir nepastebėti tikros klaidos. Todėl nė vienas jo atsakymas nebuvo galutinis.</p>
-      <details class="more">
-        <summary>Specialistams: modeliai ir kiek jie klysta</summary>
-        <div class="in">
-          <p>Abu skaitymus ir antrąjį skaitytoją atliko Claude Haiku. Pirmasis skaitymas davė 5&nbsp;719 pranešimų, antrasis – 2&nbsp;662 naujus; kiti antrojo skaitymo pranešimai kartojo jau žinomus.</p>
-          <p>Abu kartus skaitė tas pats modelis su ta pačia užduotimi, todėl skaitymai nėra visiškai nepriklausomi. Lengvas klaidas randa abu, o sunkias gali praleisti abu.</p>
-          <p>Vienas skaitymas praleidžia nemažai. Iš 357 klaidų, kurias rado pirmasis skaitymas ir kurios vėliau patvirtintos tekste, antrasis skaitymas savarankiškai vėl rado 273 (76 %).</p>
-          <p>Antrasis skaitytojas retai atmeta tikrą klaidą, bet dažnai palieka ir netikrą. 200 dar nepatikrintų pranešimų perskaitė stipresnis modelis, Claude Opus, ir rado tarp jų 38 tikras klaidas. Haiku iš tų 38 klaida pavadino 36, bet klaida pavadino ir 83 vietas, kuriose klaidos nėra. Todėl vien antrojo skaitytojo „taip“ nepakanka, kad radinys patektų į grupę „Patikrinta“.</p>
-        </div>
-      </details>
+      <h2 class="h2">Kokių klaidų ieškojome? <span class="fade">Rūšis surašėme prieš paiešką.</span></h2>
+      <p>Programai kiekviena rūšis aprašyta kaip tiksli taisyklė. DI gavo rūšių sąrašą su paaiškinimais, kas yra klaida ir kas ne. Svetainėje jas sujungėme į devynias.</p>
+      <table class="types">
+        <thead><tr><th>Rūšis</th><th>Kas tai</th><th>Kas ieškojo</th><th>Rasta</th></tr></thead>
+        <tbody>
+          <tr><td>Bloga nuoroda</td><td>Nurodytas straipsnis panaikintas, jo niekada nebuvo arba jis apie ką kita</td><td>Programa ir DI</td><td>5&nbsp;837</td></tr>
+          <tr><td>Teksto klaida</td><td>Praleistas, pakartotas ar supainiotas žodis, dėl kurio keičiasi prasmė</td><td>Daugiausia DI</td><td>2&nbsp;233</td></tr>
+          <tr><td>Nevienodos sąvokos</td><td>Tas pats dalykas vadinamas skirtingai arba sąvoka nepaaiškinta</td><td>Daugiausia DI</td><td>1&nbsp;253</td></tr>
+          <tr><td>Blogas terminas ar data</td><td>Data neįmanoma arba seniai praėjusi, nors sakinys skamba kaip apie ateitį</td><td>Programa ir DI</td><td>1&nbsp;144</td></tr>
+          <tr><td>Prieštaravimas</td><td>Dvi taisyklės negali galioti kartu arba nesutampa skaičiai</td><td>DI</td><td>956</td></tr>
+          <tr><td>Neaiškus pakeitimas</td><td>Straipsnio tekstas pasikeitė, bet nenurodyta, kuris įstatymas jį pakeitė</td><td>Daugiausia programa</td><td>650</td></tr>
+          <tr><td>Institucijų painiava</td><td>Minima institucija, kurios nebėra, arba ji vadinama keliais vardais</td><td>Programa ir DI</td><td>630</td></tr>
+          <tr><td>Numeracijos klaida</td><td>Tas pats numeris pavartotas du kartus arba praleistas</td><td>Daugiausia DI</td><td>612</td></tr>
+          <tr><td>Kita</td><td>Kitos klaidos, kurias turėtų pataisyti įstatymo leidėjas</td><td>DI</td><td>173</td></tr>
+        </tbody>
+      </table>
+      <p>Klaida nelaikėme to, kas yra politikos ar stiliaus klausimas: ar įstatymas geras, ar jį galima parašyti gražiau.</p>
     </div>
   </section>
-
   <!-- 4. Program -->
   <section class="sec plain" id="programa">
     <div class="read prose">
-      <h2 class="h2">Kaip programa tikrino nuorodas? <span class="fade">Ji nieko nespėlioja: tik skaito tekstą ir lygina jį su registro duomenimis.</span></h2>
-      <p>Teisės aktuose daug sakinių, kurie siunčia skaitytoją į kitą vietą, pavyzdžiui, „pagal šio įstatymo 45 straipsnio 4 dalį“. Kartais tos vietos nebėra: ją panaikino, o sakinio, kuris į ją rodo, nepataisė.</p>
+      <h2 class="h2">Ką tikrino programa? <span class="fade">Ar kiekviena nuoroda veda ten, kur turėtų.</span></h2>
+      <p>Teisės aktuose daug sakinių, kurie siunčia į kitą vietą, pavyzdžiui, „pagal šio įstatymo 45 straipsnio 4 dalį“. Kartais tos vietos nebėra: ją panaikino, o sakinio, kuris į ją rodo, nepataisė.</p>
       <p>Programa randa tokias nuorodas ir atsako į du klausimus. Ar nurodytas straipsnis, dalis ar punktas yra šiandien? Ar jis buvo tą dieną, kai aktas priimtas? Antrasis klausimas padeda atskirti nuorodą, kuri buvo gera ir sugedo vėliau, nuo nuorodos, kuri buvo klaidinga jau pasirašant aktą.</p>
       <p>Taip programa patikrino 164&nbsp;970 kitų teisės aktų nuorodas į įstatymus ir nuorodas pačiuose 908 įstatymuose. Tą pačią nuorodą ji visada įvertina vienodai. Kai tiksliai pasakyti negali, ji vietos neišmeta, o pažymi ją kaip nepatikrintą ir nurodo priežastį.</p>
-      <p>Daugumą programos rastų vietų dar perskaitė DI skaitytojas. Jis matė akto ištrauką ir visą įstatymo straipsnį, į kurį rodoma, kiekvienoje svarbioje redakcijoje. Iš 3&nbsp;646 tokių vietų 2&nbsp;366 jis pavadino klaida, 1&nbsp;225 – ne klaida, o dėl 55 liko neaišku.</p>
-      <p>Dažniausiai „ne klaida“ reiškė, kad aktas vienkartinis ir jau įvykdytas, kad sakinys aprašo praeitį arba kad jis sąmoningai cituoja ankstesnę įstatymo redakciją. Tokios vietos neištrintos: sąraše jos rodomos su priežastimi.</p>
+      <p>Daugumą programos rastų vietų dar patikrino DI. Jis matė akto ištrauką ir visą įstatymo straipsnį, į kurį rodoma, kiekvienoje svarbioje redakcijoje. Iš 3&nbsp;646 tokių vietų 2&nbsp;366 jis pavadino klaida, 1&nbsp;225 – ne klaida, o dėl 55 liko neaišku.</p>
+      <p>Dažniausiai „ne klaida“ reiškė, kad aktas vienkartinis ir jau įvykdytas, kad sakinys aprašo praeitį arba kad jis sąmoningai cituoja ankstesnę įstatymo redakciją. Tokias vietas galite peržiūrėti <a href="radiniai.html#atmesta">atmestų sąraše</a>, prie kiekvienos parašyta priežastis.</p>
       <details class="more">
         <summary>Specialistams: ką tiksliai tikrina programa</summary>
         <div class="in">
@@ -561,6 +577,27 @@
     </div>
   </section>
 
+  <!-- 5. What the AI looked for -->
+  <section class="sec plain" id="di">
+    <div class="read prose">
+      <h2 class="h2">Ko ieškojo dirbtinis intelektas? <span class="fade">Klaidų, kurių programa nemato, nes reikia suprasti sakinį.</span></h2>
+      <p>Programa pastebės, kad nurodyto straipsnio nebėra. Tačiau ji nesupras, kad viename straipsnyje tam pačiam veiksmui duodama 10 darbo dienų, o kitame 14. Tokių klaidų ieškojo DI.</p>
+      <p>DI gavo klaidų rūšių sąrašą ir pagal jį patikrino kiekvieną įstatymą nuo pirmo iki paskutinio straipsnio. Prie kiekvienos rastos vietos jis turėjo pateikti pažodinę citatą ir paaiškinti, kas negerai. Ilgus įstatymus dalijome į dalis ties straipsnių riba, o prie kiekvienos dalies pridėjome straipsnius, į kuriuos ji rodo.</p>
+      <p>Tada visą paiešką pakartojome iš naujo, nerodydami DI, ką jis rado pirmą kartą. Taip radome klaidų, kurias pirmoji paieška praleido.</p>
+      <p>Abi paieškos davė 8&nbsp;381 pranešimą apie galimą klaidą. Kiekvieną jų patikrinome atskirai: DI dar kartą gavo visą straipsnį ir straipsnius, į kuriuos rodoma, ir turėjo atsakyti, ar tai klaida, ne klaida, ar neaišku.</p>
+      <p>DI klysta į abi puses: kartais klaida pavadina tai, kas nėra klaida, o kartais tikros nepastebi. Kiek tiksliai, parašyta žemiau.</p>
+      <details class="more">
+        <summary>Specialistams: modeliai ir kiek jie klysta</summary>
+        <div class="in">
+          <p>Užduotyje išvardytos aštuonios rūšys: nuoroda, prieštaravimas, sąvoka, institucija ar dokumentas, numeracija, tekstas, data ir kita. Pranešime turėjo būti vieta, rūšis, pažodinė citata, kita vieta, su kuria ji nesutampa, ir paaiškinimas. Visa užduotis yra faile <code>ops/whole_laws.py</code>.</p>
+          <p>Abi paieškas ir antrą patikrą atliko Claude Haiku. Pirmoji paieška davė 5&nbsp;719 pranešimų, antroji – 2&nbsp;662 naujus; kiti antrosios paieškos pranešimai kartojo jau žinomus.</p>
+          <p>Abu kartus ieškojo tas pats modelis su ta pačia užduotimi, todėl paieškos nėra visiškai nepriklausomos. Lengvas klaidas randa abi, o sunkias gali praleisti abi.</p>
+          <p>Viena paieška praleidžia nemažai. Iš 357 klaidų, kurias rado pirmoji paieška ir kurios vėliau patvirtintos tekste, antroji savarankiškai vėl rado 273 (76 %).</p>
+          <p>Antra patikra retai atmeta tikrą klaidą, bet dažnai palieka ir netikrą. 200 dar nesulygintų pranešimų patikrino stipresnis modelis, Claude Opus, ir rado tarp jų 38 tikras klaidas. Haiku iš tų 38 klaida pavadino 36, bet klaida pavadino ir 83 vietas, kuriose klaidos nėra. Todėl vien antros patikros „taip“ nepakanka, kad klaida būtų pažymėta kaip „Patikrinta“.</p>
+        </div>
+      </details>
+    </div>
+  </section>
   <!-- 5. Rules locked in advance -->
   <section class="sec plain" id="taisykles">
     <div class="read prose">
@@ -568,8 +605,8 @@
       <p>Programos taisykles lengva derinti tol, kol rezultatas atrodo gražiai. Tačiau tada jis nieko neįrodo. Tai tas pats, kas mokytis iš tų pačių uždavinių, kurie bus egzamine.</p>
       <p>Todėl kitus teisės aktus atsitiktinai padalijome į dalis. Pusėje jų taisykles kūrėme ir taisėme žiūrėdami į rezultatus. Paskutinio ketvirčio, 40&nbsp;988 aktų, niekas nematė, kol taisyklės nebuvo užrašytos ir užrakintos.</p>
       <p>Prieš atverdami tą ketvirtį užrašėme, kiek kiekvienos rūšies vietų tikimės jame rasti. Visi septyni skaičiai pateko į iš anksto užrašytas ribas. Vadinasi, naujuose duomenyse taisyklės elgiasi taip pat, kaip tuose, į kuriuos žiūrėjome.</p>
-      <p>Derinimo pusėje taisyklės kurtos žiūrint į tuos pačius duomenis, todėl ten jos gali atrodyti tikslesnės, nei yra iš tikrųjų. Tų aktų radiniai sąraše yra, bet tai sakome atvirai.</p>
-      <p>Taip pat užrakinome ir programą, kuri tikrina nuorodas pačiuose įstatymuose: 545 įstatymus ji perskaitė tik po to. Ištisiniam DI skaitymui tokio padalijimo nebuvo.</p>
+      <p>Derinimo pusėje taisyklės kurtos žiūrint į tuos pačius duomenis, todėl ten jos gali atrodyti tikslesnės, nei yra iš tikrųjų. Tų aktų klaidos sąraše irgi yra.</p>
+      <p>Taip pat užrakinome ir programą, kuri tikrina nuorodas pačiuose įstatymuose: 545 įstatymus ji patikrino tik po to. DI paieškai tokio padalijimo nebuvo.</p>
       <details class="more">
         <summary>Specialistams: protokolai, datos ir užrakto failai</summary>
         <div class="in">
@@ -577,7 +614,7 @@
           <p>Kiti aktai: <code>PROTOCOL-2.md</code>, versija 2.0, užrakinta 2026-12-15 (<code>FREEZE-2.json</code>). Derinimo pusė – 82&nbsp;751 aktas. Pagal 2.0 versiją vieną kartą perskaitytas pirmasis bandymo ketvirtis (41&nbsp;231 aktas); visos aštuonios iš anksto užrašytos ribos išlaikytos.</p>
           <p>Po to rastos taisyklių klaidos ištaisytos (<code>PROTOCOL-3.md</code>). Versija 3.1 užrakinta 2026-12-16 14:02 (<code>FREEZE-3.json</code>), ir vieną kartą perskaitytas paskutinis ketvirtis (40&nbsp;988 aktai, SHA-256(dokumento id) mod 4 = 3). Pirmasis bandymo ketvirtis tuo metu jau buvo matytas, todėl 3.1 versijai iš tikrųjų nematytas liko tik paskutinis.</p>
           <p>Bendras <code>FREEZE-3.json</code> SHA-256: <code class="hash">6f8522ccbd33f5b2e8edf5bbc9d51cada894feef0f9f009099fbba4d12074299</code>. Faile įrašyti protokolo, programų, testų ir registro kopijos rinkmenų SHA-256; paleidimas pats patikrina, ar niekas nepakeista.</p>
-          <p>Iš paskutinio ketvirčio iš anksto nustatyta tvarka parinktas 125 vietas perskaitė DI skaitytojas: 74 pavadino klaida, 43 – ne klaida, 8 – neaišku. Tai vieno skaitytojo nuomonė, ne tikslumo matavimas.</p>
+          <p>Iš paskutinio ketvirčio iš anksto nustatyta tvarka parinktas 125 vietas patikrino DI: 74 pavadino klaida, 43 – ne klaida, 8 – neaišku. Tai vienos patikros rezultatas, ne tikslumo matavimas.</p>
           <p>Riba: užrakinimo laiko nepatvirtina joks išorinis liudytojas. Yra tik užrakto failai ir darbo žurnalas tame pačiame kompiuteryje.</p>
         </div>
       </details>
@@ -587,30 +624,30 @@
   <!-- 6. How findings were checked -->
   <section class="sec plain" id="tikrinimas">
     <div class="read prose">
-      <h2 class="h2">Kaip tikrinome radinius? <span class="fade">Kiekvieną DI pastebėjimą tikrinome dar vienu būdu, o svarbiausius – oficialiame tekste.</span></h2>
+      <h2 class="h2">Kaip tikrinome, ką radome? <span class="fade">Kiekvieną DI rastą vietą tikrinome dar kartą, o svarbiausias sulyginome su oficialiu tekstu.</span></h2>
       <ul class="steps">
         <li>
-          <h3>Antras DI skaitytojas perskaito visą straipsnį</h3>
-          <p>Jis atsako, ar pažymėta vieta tikrai klaidinga. Taip perskaitytas kiekvienas DI pranešimas ir dauguma programos rastų vietų.</p>
+          <h3>Antra patikra su visu straipsniu</h3>
+          <p>DI iš naujo įvertina rastą vietą ir atsako, ar tai klaida. Visą straipsnį rodome todėl, kad iš vieno sakinio dažnai neįmanoma to pasakyti. Taip patikrintas kiekvienas DI pranešimas ir dauguma programos rastų vietų.</p>
         </li>
         <li>
-          <h3>Programa patikrina faktą</h3>
-          <p>Ar nurodyta vieta yra, ar ji panaikinta, ar ji buvo tą dieną, kai aktas priimtas. Programa nespėlioja ir į tą patį klausimą visada atsako vienodai.</p>
+          <h3>Programos patikra</h3>
+          <p>Ar nurodyta vieta yra, ar ji panaikinta, ar ji buvo tą dieną, kai aktas priimtas. Daugumą svarbiausių DI citatų programa dar surado įstatymo tekste žodis į žodį.</p>
         </li>
         <li>
-          <h3>Svarbiausius radinius palyginame su oficialiu tekstu</h3>
-          <p>Juos sutikrinome su e-tar tekstu ir registro duomenimis. Daugumos jų citatas programa dar surado įstatymo tekste žodis į žodį, kad būtų aišku, jog DI nieko nepramanė.</p>
+          <h3>Sulyginimas su oficialiu tekstu</h3>
+          <p>Svarbiausias vietas stipresnis DI modelis palygino su e-tar tekstu ir registro duomenimis. Jei klaida pasitvirtino, ji pažymėta kaip „Patikrinta“.</p>
         </li>
       </ul>
-      <p>Paskutinį žingsnį atliko stipresnis DI modelis (Claude), skaitydamas oficialų tekstą, o ne teisininkas. Todėl „Patikrinta“ reiškia, kad sutikrintas faktas, kurį galima pamatyti tekste: ar straipsnis yra, ar jis panaikintas, kokia data. Ar klaida teisiškai svarbi, turi pasakyti teisininkas.</p>
-      <p>Nieko netrynėme. Jei patikra parodė, kad tai ne klaida, vieta lieka sąraše su priežastimi. Savo klaidas irgi užrašome: pavyzdžiui, 6 radinius išėmėme, kai perskaitę tekstą dar kartą pamatėme, kad jie neteisingi arba yra iš nebegaliojančių įstatymų. Jie išvardyti sąrašo gale su priežastimis.</p>
-      <p>Kiekvienam radiniui Claude dar įvertino galimą poveikį: kiek ši vieta galėtų pakeisti kieno nors teises, pareigas ar institucijos veiksmus. Tai DI įvertis, ne teisinė išvada.</p>
+      <p>„Patikrinta“ reiškia, kad sutikrintas faktas, kurį galima pamatyti tekste: ar straipsnis yra, ar jis panaikintas, kokia data. Ar klaida teisiškai svarbi, turi pasakyti teisininkas.</p>
+      <p>Vietų, kurios pasirodė ne klaidos, neištrynėme. Jos sudėtos į <a href="radiniai.html#atmesta">atmestų sąrašą</a> su priežastimis. Savo pačių klaidas irgi užrašome darbo žurnale.</p>
+      <p>Daliai vietų DI dar įvertino galimą poveikį: kiek klaida galėtų pakeisti žmogaus teises, pareigas ar institucijos veiksmus. Tokios sąraše rodomos pirmiau.</p>
       <details class="more">
         <summary>Specialistams: kas ką tikrino</summary>
         <div class="in">
-          <p>Ištisinio skaitymo pranešimai: kiekvieną perskaitė antrasis skaitytojas (Claude Haiku). Stipriausius su įstatymo tekstu palygino Claude, dalį naujesnių – Claude Opus.</p>
-          <p>Kitų aktų vietos: pirmiausia programa pagal užrakintas taisykles, paskui Claude Haiku su visu kontekstu, t. y. su visu aktu arba 3&nbsp;500 ženklų prieš ir po nuorodos ir su visu cituojamu straipsniu kiekvienoje svarbioje redakcijoje. Neaiškias vietas jis skaitė du kartus.</p>
-          <p>483 radinių iš ištisinio skaitymo ir registro pastabų citatos programa surastos įstatymo tekste žodis į žodį.</p>
+          <p>DI pranešimai: antrą patikrą kiekvienam atliko Claude Haiku. Stipriausius su įstatymo tekstu palygino Claude, dalį naujesnių – Claude Opus.</p>
+          <p>Kitų aktų vietos: pirmiausia programa pagal užrakintas taisykles, paskui Claude Haiku su visu kontekstu, t. y. su visu aktu arba 3&nbsp;500 ženklų prieš ir po nuorodos ir su visu cituojamu straipsniu kiekvienoje svarbioje redakcijoje. Neaiškias vietas jis tikrino du kartus.</p>
+          <p>483 klaidų iš DI paieškos ir registro pastabų citatos programa surastos įstatymo tekste žodis į žodį.</p>
           <p>Sprendimus „klaida“, „tikėtina“, „abejotina“, „ne klaida“ ir poveikio lygius parinko Claude. Nė vieno jų dar netikrino teisininkas.</p>
         </div>
       </details>
@@ -620,25 +657,25 @@
   <!-- 7. Three groups -->
   <section class="sec grey" id="grupes">
     <div class="read prose">
-      <h2 class="h2">Ką reiškia trys grupės? <span class="fade">Grupė rodo, kiek radinys patikrintas, o ne kokia svarbi klaida.</span></h2>
-      <p>Visas 13&nbsp;488 pažymėtas vietas suskirstėme pagal tai, kaip gerai jos patikrintos.</p>
+      <h2 class="h2">Kiek patikimos rastos klaidos? <span class="fade">Kiekviena turi vieną iš trijų žymų.</span></h2>
+      <p>Žyma rodo, kiek klaida patikrinta, o ne kokia ji svarbi. Visoje svetainėje žymos reiškia tą patį.</p>
     </div>
     <div class="wide">
       <div class="groups">
         <div class="c-ok">
           <p class="big rv"><span class="ink circ" style="--d:.4s">613<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M34 9 C 86 -1, 172 3, 194 24 C 208 42, 150 58, 92 56 C 32 54, 3 45, 6 28 C 9 14, 44 5, 76 4"/></svg></span></p>
           <h3>Patikrinta</h3>
-          <p class="d">Sutikrinta su oficialiu tekstu ar registro duomenimis, pavyzdžiui: nurodytos vietos nėra, ji panaikinta arba datos nesutampa.</p>
+          <p class="d">Stipresnis DI modelis sulygino vietą su oficialiu tekstu ir patvirtino klaidą. Pavyzdžiui, nurodyto straipsnio nebėra arba datos nesutampa.</p>
         </div>
         <div class="c-no">
           <p class="big">6&nbsp;543</p>
           <h3>Tikėtina klaida</h3>
-          <p class="d">Du atskiri patikrinimai sutaria, kad tai klaida, bet žmogus dar nežiūrėjo. Dalis jų pasirodys ne klaidos.</p>
+          <p class="d">Dvi atskiros patikros sutaria, kad tai klaida, bet su oficialiu tekstu jos dar nelyginome. Dalis pasirodys ne klaidos.</p>
         </div>
         <div class="c-weak">
           <p class="big">6&nbsp;332</p>
           <h3>Reikia pažiūrėti</h3>
-          <p class="d">Silpnesnis ženklas: antrasis skaitytojas abejojo, programa negalėjo patikrinti arba požymis silpnas. Čia bus daug ne klaidų.</p>
+          <p class="d">Silpnesnis ženklas: antra patikra abejojo arba programa negalėjo tiksliai nustatyti. Čia bus daug ne klaidų.</p>
         </div>
       </div>
       <div class="gbar" role="img" aria-label="Iš 13 488 pažymėtų vietų: 613 patikrinta, 6 543 tikėtinos klaidos, 6 332 reikia pažiūrėti">
@@ -647,9 +684,8 @@
       </div>
     </div>
     <div class="read prose">
-      <p>„Tikėtiną klaidą“ sudaro trys dalys: 2&nbsp;366 kitų aktų nuorodos, dėl kurių sutaria programa ir DI skaitytojas; 4&nbsp;073 ištisinio skaitymo pranešimai, kuriuos antrasis skaitytojas pavadino klaida arba Claude, pažiūrėjęs į tekstą, įvertino kaip tikėtinus; ir 104 numeruoti radiniai, kurie dar nesutikrinti su tekstu.</p>
-      <p>Be šių grupių, sąraše yra ir vietų, kurias patikra atmetė kaip greičiausiai ne klaidas. Į 13&nbsp;488 jos neįskaičiuotos, bet ir neištrintos: prie kiekvienos parašyta, kodėl.</p>
-      <p>Kokia svarbi klaida, rodo atskiras poveikio lygis. Jį įvertino DI, todėl tai irgi ne teisinė išvada.</p>
+      <p>„Tikėtiną klaidą“ sudaro trys dalys. 2&nbsp;366 kitų teisės aktų nuorodos, dėl kurių sutaria programa ir DI. 4&nbsp;073 DI pranešimai, kuriuos klaida pavadino ir antra patikra arba Claude, pažiūrėjęs į tekstą. Dar 104 klaidos, kurios aprašytos, bet su oficialiu tekstu nesulygintos.</p>
+      <p>3&nbsp;240 vietų patikros atmetė kaip ne klaidas. Į 13&nbsp;488 jos neįskaičiuotos.</p>
     </div>
   </section>
 
@@ -658,14 +694,14 @@
     <div class="read prose">
       <h2 class="h2">Ko dar nepatikrinome? <span class="fade">Darbas nebaigtas, todėl surašome, ko jame trūksta.</span></h2>
       <ul class="list">
-        <li>Nė vieno radinio dar nepatvirtino teisininkas ar Seimo kanceliarija.</li>
+        <li>Sąrašo dar neperžiūrėjo nei teisininkas, nei Seimo kanceliarija.</li>
         <li>Teismų sprendimų sistemingai nežiūrėjome.</li>
         <li>Kitų teisės aktų nuorodas tikrinome tik į įstatymus. Nuorodų tarp pačių poįstatyminių aktų, pavyzdžiui, ministro įsakymo į Vyriausybės nutarimą, dar netikrinome.</li>
         <li>Seimo nutarimų ir keičiančių aktų į šią patikrą neįtraukėme.</li>
-        <li>Kai kurių vietų programa negalėjo pastatyti ant laiko ašies, nes trūksta senų įstatymo redakcijų arba įstatymo dalys nenumeruotos. Tokios vietos yra sąraše, grupėje „Reikia pažiūrėti“.</li>
-        <li>587 vietų, kur įstatymo tekstas pasikeitė nenurodžius keičiančio akto, DI neskaitė. Jas reikia lyginti su keitimo aktais.</li>
-        <li>DI galėjo praleisti klaidų. Du skaitymai randa daugiau nei vienas, bet abu kartus skaitė tas pats modelis, todėl sunkias klaidas gali praleisti abu. Klaidų, kurias galima pamatyti tik lyginant kelis įstatymus ar jų istoriją, toks skaitymas gali ir nepastebėti.</li>
-        <li>Įstatymai keičiasi. Radiniai teisingi toms redakcijoms, kurias skaitėme 2026 m. gruodžio 11–13 d.</li>
+        <li>Kai kurių vietų programa negalėjo pastatyti ant laiko ašies, nes trūksta senų įstatymo redakcijų arba įstatymo dalys nenumeruotos. Tokios vietos pažymėtos „Reikia pažiūrėti“.</li>
+        <li>587 vietų, kur įstatymo tekstas pasikeitė nenurodžius keičiančio akto, DI netikrino. Jas reikia lyginti su keitimo aktais.</li>
+        <li>DI galėjo praleisti klaidų, ypač tų, kurias galima pamatyti tik lyginant kelis įstatymus ar jų istoriją.</li>
+        <li>Įstatymai keičiasi. Tikrinome tas redakcijas, kurios galiojo 2026 m. gruodžio 11–13 d.</li>
       </ul>
     </div>
   </section>
@@ -675,10 +711,10 @@
     <div class="wide">
       <div class="cta-card one">
         <div>
-          <h2>Kaip pasitikrinti patiems? <span class="fade">Kiekvieną radinį galite atsiversti oficialiame tekste.</span></h2>
-          <p>Sąraše prie kiekvieno radinio yra nuoroda į tą pačią įstatymo redakciją e-tar.lt, kurią skaitėme. Atsidarykite ją ir patys pažiūrėkite, ar nurodyta vieta yra ir kas joje parašyta.</p>
+          <h2>Kaip pasitikrinti patiems? <span class="fade">Kiekvieną klaidą galite atsiversti oficialiame tekste.</span></h2>
+          <p>Sąraše prie klaidų yra nuoroda į tą pačią teisės akto redakciją e-tar.lt, kurią tikrinome. Atsidarykite ją ir patys pažiūrėkite, ar nurodyta vieta yra ir kas joje parašyta.</p>
           <p>Kodas atviras (MIT licencija), duomenys irgi (CC BY 4.0). Taisyklės, jų užrakto failai ir darbo žurnalas, kuriame užrašytas kiekvienas žingsnis ir mūsų pačių klaidos, laikomi kartu su kodu.</p>
-          <p>Jei radote klaidą, kurios mes nepastebėjome, ar manote, kad kuris nors radinys neteisingas, parašykite mums. Ypač laukiame teisininkų ir teisės studentų.</p>
+          <p>Jei radote klaidą, kurios mes nepastebėjome, ar manote, kad kuri nors mūsų rasta klaida yra ne klaida, parašykite mums. Ypač laukiame teisininkų ir teisės studentų.</p>
           <div class="btns">
             <a class="pill lg" href="radiniai.html">Žiūrėti visas klaidas</a>
             <a class="pill ghost lg" href="./#padeti">Kaip prisidėti</a>
@@ -694,7 +730,7 @@
 
 <footer>
   <div class="wrap">
-    <p>ltlaw – ne valstybės projektas ir ne teisinė konsultacija. Įstatymų tekstai paimti iš Teisės aktų registro (e-tar.lt).</p>
+    <p>Nepriklausomas studentų projektas. Įstatymų tekstai paimti iš Teisės aktų registro (e-tar.lt).</p>
     <nav aria-label="Apačia">
       <a href="./">Pradžia</a>
       <a href="radiniai.html">Visos klaidos</a>
