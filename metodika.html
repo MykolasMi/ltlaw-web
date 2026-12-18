@@ -2,7 +2,6 @@
 <html lang="lt">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metodika – ltlaw</title>
 <meta name="description" content="Kaip ieškojome klaidų Lietuvos įstatymuose: kokias klaidų rūšis surašėme iš anksto, ką tikrino programa, ko ieškojo dirbtinis intelektas ir kaip rastas vietas tikrinome dar kartą.">
@@ -418,7 +417,7 @@
     </nav>
     <div class="right">
       <!-- TODO: nuoroda veiks, kai repozitorija bus vieša -->
-      <a class="pill ghost" href="https://github.com/MykolasMi/lithuanian-law">GitHub</a>
+      <a class="pill ghost" href="https://github.com/MykolasMi/ltlaw-web">GitHub</a>
       <a class="pill" href="radiniai.html">Visos klaidos</a>
     </div>
   </div>
@@ -430,7 +429,7 @@
   <section class="page-head">
     <div class="read">
       <h1 class="rv">Kaip ieškojome klaidų <span class="fade">ir kaip <span class="ink under" style="--d:.5s">tikrinome<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7 C 50 2, 90 11, 130 6 S 185 5, 198 8"/></svg></span>, ką radome</span></h1>
-      <p class="lead">Pirmiausia surašėme, kokių klaidų ieškosime. Tada jų ieškojome visuose galiojančiuose įstatymuose, o rastas vietas tikrinome dar kartą. Čia aprašyta, kaip tai darėme ir kiek mūsų metodas klysta.</p>
+      <p class="lead">Galimas klaidas suskirstėme į 24 rūšis. Pagal jas visus galiojančius įstatymus patikrino programa, tada dirbtinis intelektas, o rastas vietas tikrinome dar kartą. Čia aprašyta, kaip tai darėme ir kiek mūsų metodas klysta.</p>
       <p class="by">Parengė <a href="./#mes">Andrius Viljamas Gontier ir Mykolas Miškinis</a>: Andrius atsakingas už teisinę pusę, Mykolas sukūrė sistemą. Klaidos surinktos iki 2026 m. gruodžio 17 d.</p>
       <nav class="toc" aria-label="Turinys">
         <p>Turinys</p>
@@ -453,7 +452,7 @@
   <!-- 1. In short -->
   <section class="sec grey" id="trumpai">
     <div class="read prose">
-      <h2 class="h2">Ką padarėme? <span class="fade">Surašėme klaidų rūšis ir jų ieškojome visuose įstatymuose.</span></h2>
+      <h2 class="h2">Ką padarėme? <span class="fade">Suskirstėme klaidas į rūšis ir jų ieškojome visuose įstatymuose.</span></h2>
       <p>Iš oficialaus Teisės aktų registro paėmėme visus 908 galiojančius Lietuvos įstatymus ir kodeksus. Prie jų pridėjome dar 164&nbsp;970 kitų galiojančių teisės aktų: Vyriausybės nutarimų, ministrų įsakymų, kitų institucijų ir savivaldybių aktų.</p>
       <p>Prieš pradėdami surašėme, ką laikysime klaida. Pavyzdžiui, nuorodą į panaikintą straipsnį, dvi viena kitai prieštaraujančias taisykles arba datą, kurios kalendoriuje nėra.</p>
       <p>Dalį rūšių tiksliai patikrina programa: ar nurodytas straipsnis yra, ji sužino palyginusi tekstą su registro duomenimis. Kitoms reikia suprasti sakinio prasmę, todėl jų ieškojo dirbtinis intelektas (toliau – DI). Programa rado 6&nbsp;774 vietas, DI – 6&nbsp;714.</p>
@@ -510,7 +509,7 @@
   <section class="sec plain" id="rusys">
     <div class="read prose">
       <h2 class="h2">Kokių klaidų ieškojome? <span class="fade">Rūšis surašėme prieš paiešką.</span></h2>
-      <p>Programai kiekviena rūšis aprašyta kaip tiksli taisyklė. DI gavo rūšių sąrašą su paaiškinimais, kas yra klaida ir kas ne. Iš viso tai 24 rūšys: 16 tiksliai patikrina programa, 8 reikia suprasti prasmę. Svetainėje jos sujungtos į devynias.</p>
+      <p>Programai kiekviena rūšis aprašyta kaip tiksli taisyklė. DI gavo rūšių sąrašą su paaiškinimais, kas yra klaida ir kas ne. Iš viso tai 24 rūšys. 16 iš jų tiksliai patikrina programa, o kitoms 8 reikia suprasti prasmę, todėl jų ieškojo DI. Kartu DI rado ir tokių klaidų, kokių ieško programa, pavyzdžiui, pasikartojančių numerių. Svetainėje visas rūšis sujungėme į devynias.</p>
       <table class="types">
         <thead><tr><th>Rūšis</th><th>Kas tai</th><th>Kas ieškojo</th><th>Rasta</th></tr></thead>
         <tbody>
@@ -548,7 +547,11 @@
               <tr><td>B</td><td>minimas įstatymas, kuris pats nebegalioja</td></tr>
               <tr><td>D</td><td>nuoroda senesnė už aktą, kuris dabar turi tą pavadinimą</td></tr>
               <tr><td>G1</td><td>tas pats numeris išspausdintas du kartus</td></tr>
+              <tr><td>G2</td><td>numeris praleistas be jokios žymos</td></tr>
               <tr><td>E1</td><td>neįmanoma data, pavyzdžiui, birželio 31 d.</td></tr>
+              <tr><td>E2</td><td>tas pats žodis du kartus iš eilės</td></tr>
+              <tr><td>K</td><td>klaidinga cituojamo akto data ar numeris</td></tr>
+              <tr><td>T1</td><td>seniai praėjęs terminas</td></tr>
               <tr><td>S1</td><td>poįstatyminio akto teisinis pagrindas, kurio įstatyme nebėra</td></tr>
               <tr><td>S2</td><td>nuoroda veda į vietą, iš kurios tekstas persikėlė kitur</td></tr>
               <tr><td>S3a</td><td>tekstas pasikeitė nenurodžius keičiančio akto</td></tr>
@@ -670,12 +673,12 @@
         <div class="c-no">
           <p class="big">6&nbsp;543</p>
           <h3>Tikėtina klaida</h3>
-          <p class="d">Dvi patikros sutaria, kad tai klaida. Su oficialiu tekstu dar nelyginta, dalis pasirodys ne klaidos.</p>
+          <p class="d">Dvi patikros sutaria, kad tai klaida, bet su oficialiu tekstu jos dar nelyginome. Dalis pasirodys ne klaidos.</p>
         </div>
         <div class="c-weak">
           <p class="big">6&nbsp;332</p>
           <h3>Reikia pažiūrėti</h3>
-          <p class="d">Antra patikra abejojo arba programa negalėjo nustatyti. Čia bus daug ne klaidų.</p>
+          <p class="d">Antra patikra abejojo arba programa negalėjo nustatyti. Daug šių vietų pasirodys ne klaidos.</p>
         </div>
       </div>
       <div class="gbar" role="img" aria-label="Iš 13 488 pažymėtų vietų: 613 patikrinta, 6 543 tikėtinos klaidos, 6 332 reikia pažiūrėti">
@@ -713,13 +716,13 @@
         <div>
           <h2>Kaip pasitikrinti patiems? <span class="fade">Kiekvieną klaidą galite atsiversti oficialiame tekste.</span></h2>
           <p>Sąraše prie klaidų yra nuoroda į tą pačią teisės akto redakciją e-tar.lt, kurią tikrinome. Atsidarykite ją ir patys pažiūrėkite, ar nurodyta vieta yra ir kas joje parašyta.</p>
-          <p>Kodas atviras (MIT licencija), duomenys irgi (CC BY 4.0). Taisyklės, jų užrakto failai ir darbo žurnalas, kuriame užrašytas kiekvienas žingsnis ir mūsų pačių klaidos, laikomi kartu su kodu.</p>
+          <p>Duomenys atviri (CC BY 4.0), o kodą paskelbsime su MIT licencija. Taisyklės, jų užrakto failai ir darbo žurnalas, kuriame užrašytas kiekvienas žingsnis ir mūsų pačių klaidos, bus paskelbti kartu su kodu.</p>
           <p>Jei radote klaidą, kurios mes nepastebėjome, ar manote, kad kuri nors mūsų rasta klaida yra ne klaida, parašykite mums. Ypač laukiame teisininkų ir teisės studentų.</p>
           <div class="btns">
             <a class="pill lg" href="radiniai.html">Žiūrėti visas klaidas</a>
             <a class="pill ghost lg" href="./#padeti">Kaip prisidėti</a>
             <!-- TODO: nuoroda veiks, kai repozitorija bus vieša -->
-            <a class="pill ghost lg" href="https://github.com/MykolasMi/lithuanian-law">Kodas GitHub'e</a>
+            <a class="pill ghost lg" href="https://github.com/MykolasMi/ltlaw-web">GitHub</a>
           </div>
         </div>
       </div>
@@ -734,7 +737,7 @@
     <nav aria-label="Apačia">
       <a href="./">Pradžia</a>
       <a href="radiniai.html">Visos klaidos</a>
-      <a href="https://github.com/MykolasMi/lithuanian-law">GitHub</a>
+      <a href="https://github.com/MykolasMi/ltlaw-web">GitHub</a>
     </nav>
   </div>
 </footer>
