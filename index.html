@@ -40,7 +40,7 @@
   p, h1, h2, h3, h4 { margin: 0; }
   .wrap { width: var(--wrap); margin: 0 auto; }
   .fade { color: var(--fade); }
-  h1, h2, .ask, .statement, .stat .num { font-variation-settings: "opsz" 22; }
+  h1, h2, .statement, .stat .num { font-variation-settings: "opsz" 22; }
   .dark .fade { color: var(--fade-dark); }
 
   /* ---------- Buttons ---------- */
@@ -65,9 +65,8 @@
   /* ---------- Hero ---------- */
   .hero { padding: 6.5rem 0 6rem; text-align: center; }
   h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.7rem, 5.2vw, 4.4rem); line-height: 1.02; letter-spacing: -.02em; color: var(--ink); max-width: 11.5em; margin: 0 auto; }
-  .sub { max-width: 34rem; margin: 1.6rem auto 0; font-size: 1.12rem; line-height: 1.5; color: #222; }
-  .ask { margin-top: 4.5rem; font-family: var(--serif); font-size: 1.3rem; color: var(--ink); }
-  .tiles { margin: 1.4rem auto 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; max-width: 52rem; }
+  .sub { max-width: 34rem; text-wrap: balance; margin: 1.6rem auto 0; font-size: 1.12rem; line-height: 1.5; color: #222; }
+  .tiles { margin: 3.5rem auto 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; max-width: 52rem; }
   .tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9rem; min-height: 9.5rem; padding: 1.25rem 1rem; background: var(--grey); border-radius: 12px; text-decoration: none; color: var(--ink); font-size: .95rem; line-height: 1.3; transition: background .2s; }
   .tile:hover { background: #e9ebee; }
   .tile img { width: 7.5rem; height: 4.5rem; object-fit: contain; transition: opacity .5s ease calc(.15s + var(--i) * .12s), transform .5s ease calc(.15s + var(--i) * .12s); }
@@ -81,15 +80,11 @@
   .dark .ink path { stroke: var(--pen-light); }
   .ink > svg, svg.pen, svg.doodle { filter: url(#pen-tex); }
   .ink path, .pen path:not(.base) { stroke-width: 2.8; }
-  .note { filter: url(#hand-tex); }
   .circ > svg { left: -9px; top: -6px; width: calc(100% + 18px); height: calc(100% + 12px); }
   .under > svg { left: -2px; bottom: -6px; width: calc(100% + 4px); height: 10px; }
-  .strike > svg { left: -4px; top: 54%; width: calc(100% + 8px); height: 12px; transform: translateY(-50%); }
   h1 .circ > svg { left: -14px; top: -2px; width: calc(100% + 28px); height: calc(100% + 6px); }
   h1 .ink path { stroke-width: 2.6; }
-  .note { font-family: var(--hand); font-weight: 500; color: var(--pen); line-height: 1.05; transform: rotate(-3deg); transform-origin: left top; transition: opacity .6s ease .8s, transform .6s ease .8s; }
   .rv:not(.on) .ink path, .rv:not(.on) .pen path:not(.base), .rv.doodle:not(.on) path { stroke-dashoffset: 1; }
-  .rv:not(.on) .note { opacity: 0; transform: rotate(-3deg) translateY(6px); }
 
   /* ---------- Dark bands ---------- */
   .dark { background: var(--dark); color: #fff; }
@@ -103,30 +98,59 @@
   .sec .cta { margin-top: 2.75rem; }
 
   /* How it was done: four steps, each shown on a real example */
-  .how { margin-top: 3.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .how { margin-top: 1.5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
   .step { padding: 1rem 1rem 2rem; background: #fff; border-radius: 20px; }
   .step h3 { margin: 1.6rem .85rem 0; font-size: 1.2rem; font-weight: 500; line-height: 1.35; color: var(--ink); }
-  .step > p { margin: .55rem .85rem 0; font-size: 1rem; line-height: 1.5; }
+  .step .wash { min-height: 15.5rem; padding: 1.4rem 1.25rem; }
+  .step > p { margin: .45rem .85rem 0; font-size: 1rem; line-height: 1.5; }
   .mini { width: 100%; border-collapse: collapse; font-size: .95rem; line-height: 1.35; color: #1d1d1d; }
   .mini td { padding: .5rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
   .mini tr:last-child td { border-bottom: 0; padding-bottom: .1rem; }
   .mini td:last-child { padding-left: 1rem; text-align: right; color: #666; white-space: nowrap; }
   .mini td.yes { color: var(--ok); }
   .mini td.bad { color: var(--pen); font-weight: 500; }
-  .proof { margin-top: 1.5rem; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem 3rem; align-items: center; padding: 2.25rem 2.25rem 2.4rem; background: #fff; border-radius: 20px; }
-  .proof .big { font-family: var(--serif); font-variation-settings: "opsz" 22; font-size: clamp(2.2rem, 3.6vw, 3rem); line-height: 1; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
-  .proof h3 { font-size: 1.1rem; font-weight: 500; line-height: 1.35; color: var(--ink); }
-  .proof h3 + p { margin-top: .35rem; max-width: 34rem; line-height: 1.5; }
+  .step .doc { padding: 1.2rem 1.25rem 1rem; }
+  .step .doc-top { padding-bottom: .7rem; margin-bottom: .55rem; }
+  .step .cap { margin-bottom: .35rem; font-size: .95rem; color: #1d1d1d; }
+  .mini .circ { color: #1d1d1d; }
+
+  /* Every type we looked for */
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .kinds { margin-top: 3.25rem; padding: 1.75rem 2.1rem 2.2rem; background: #fff; border-radius: 20px; }
+  .kinds i { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; }
+  .kinds i.p { background: var(--ink); }
+  .kinds i.a { background: var(--pen); }
+  .key { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; align-items: center; padding-bottom: 1.2rem; border-bottom: 1px solid var(--line); font-size: .95rem; color: #555a60; }
+  .key b { margin-right: auto; font-size: 1.1rem; font-weight: 500; color: var(--ink); }
+  .key span { display: inline-flex; align-items: center; gap: .5rem; }
+  .kinds .grid { margin-top: 1.6rem; display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 2rem; }
+  .kinds details + details { margin-top: 1.5rem; }
+  .kinds summary { list-style: none; font-weight: 500; line-height: 1.35; color: var(--ink); }
+  .kinds summary::-webkit-details-marker { display: none; }
+  .kinds summary span { display: none; }
+  .kinds ul { margin: .5rem 0 0; padding: 0; list-style: none; }
+  .kinds li { position: relative; display: flex; align-items: baseline; gap: .6rem; padding: .22rem 0; font-size: .95rem; line-height: 1.35; color: #3a3d40; }
+  .kinds li i { transform: translateY(-1px); width: 7px; height: 7px; }
+  @media (min-width: 1001px) { .kinds summary { pointer-events: none; } }
 
   /* All findings by type */
-  .types { margin-top: 3.25rem; border-top: 1px solid var(--line); }
-  .type { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 5.5rem; column-gap: 2rem; align-items: baseline; padding: 1.15rem 0 1.25rem; border-bottom: 1px solid var(--line); text-decoration: none; }
-  .type .nm { font-size: 1.1rem; font-weight: 500; line-height: 1.35; color: var(--ink); }
-  .type .eg { line-height: 1.45; color: #4a4e53; }
-  .type .qt { font-family: var(--serif); font-variation-settings: "opsz" 22; font-size: 1.6rem; line-height: 1.1; text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .type .br { grid-column: 2 / 4; margin-top: .75rem; height: 6px; border-radius: 99px; background: var(--grey); overflow: hidden; }
-  .type .br i { display: block; height: 100%; border-radius: 99px; background: var(--pen); }
-  .type:hover .nm { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .types { position: relative; margin-top: 3rem; padding-right: 47%; }
+  .type { border-bottom: 1px solid var(--line); }
+  .type:first-child { border-top: 1px solid var(--line); }
+  .type summary { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr) 4rem; gap: 1.25rem; align-items: center; padding: .85rem 0 .9rem; list-style: none; cursor: pointer; }
+  .type summary::-webkit-details-marker { display: none; }
+  .type .nm { font-size: 1.05rem; line-height: 1.35; color: #3a3d40; }
+  .type .qt { font-family: var(--serif); font-variation-settings: "opsz" 22; font-size: 1.4rem; line-height: 1.1; text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .type .br { height: 6px; border-radius: 99px; }
+  .type .br i { display: block; height: 100%; min-width: 4px; border-radius: 99px; background: #c6cacf; transition: background .2s; }
+  .type:hover .br i { background: #8d9196; }
+  .type[open] .nm { font-weight: 500; color: var(--ink); }
+  .type[open] .br i { background: var(--pen); }
+  .eg .doc { width: 100%; padding: 1.7rem 1.8rem 1.6rem; }
+  .eg p { font-family: var(--serif); font-size: 1.45rem; line-height: 1.5; color: var(--ink); }
+  .eg .circ { margin: 0 .25em; }
+  .eg a { display: inline-block; margin-top: 1.3rem; font-size: .95rem; color: var(--ink); text-underline-offset: 3px; }
+  @media (min-width: 1001px) { .type .eg { position: absolute; top: 0; right: 0; width: 43%; height: 100%; padding: 2rem; } }
 
   /* Two examples, a section each */
   .lead { max-width: 40rem; margin-top: 1.4rem; font-size: 1.12rem; line-height: 1.55; color: #222; }
@@ -137,14 +161,21 @@
   .ans { margin-top: .5rem; font-family: var(--serif); font-variation-settings: "opsz" 22; font-size: clamp(2.3rem, 4vw, 3.2rem); line-height: 1.05; letter-spacing: -.02em; color: var(--ink); }
   .mean { margin-top: .7rem; font-size: 1.05rem; line-height: 1.5; }
   .side .quote { margin-top: 1.5rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
-  .after { margin-top: 3.5rem; }
-  .after h3 { font-family: var(--serif); font-variation-settings: "opsz" 22; font-weight: 400; font-size: 1.5rem; line-height: 1.2; color: var(--ink); }
-  .after .lead { margin-top: .7rem; }
+  .fold { margin-top: 2rem; border-top: 1px solid #d3d6da; border-bottom: 1px solid #d3d6da; }
+  .fold summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; list-style: none; cursor: pointer; font-weight: 500; line-height: 1.35; color: var(--ink); }
+  .fold summary::-webkit-details-marker { display: none; }
+  .fold summary::after { content: "+"; flex: none; font-family: var(--serif); font-size: 1.4rem; font-weight: 400; line-height: 1; color: #777c82; }
+  .fold[open] summary::after { content: "\2013"; }
+  .fold summary:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .fold .line { margin: .6rem 0 1.75rem; }
+  .fold .quote { padding: .2rem 0 1.5rem; }
+  .so { max-width: 44rem; margin-top: 2.25rem; font-family: var(--serif); font-variation-settings: "opsz" 22; font-size: 1.5rem; line-height: 1.35; color: var(--ink); }
+  .so b { white-space: nowrap; font-weight: 400; color: var(--pen); }
   .line { margin: 1.4rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: 2rem; }
   .line li { padding-top: 1rem; border-top: 2px solid var(--ink); }
   .line b { display: block; font-weight: 500; color: var(--ink); }
   .line span { display: block; margin-top: .35rem; line-height: 1.5; }
-  .foot { margin-top: 2.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.6rem; font-size: .92rem; }
+  .foot { margin-top: 1.6rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.6rem; font-size: .92rem; }
   .foot a { color: #444; text-underline-offset: 3px; }
   .foot a:hover { color: var(--ink); }
   .rates { margin-top: 3rem; padding: 2.25rem; background: var(--grey); border-radius: 20px; }
@@ -157,10 +188,6 @@
   .unit.last { flex: 1.5 1 0; }
   .arr { flex: none; align-self: center; width: 2rem; height: 1px; background: #8d9196; position: relative; }
   .arr::after { content: ""; position: absolute; right: 0; top: -3px; width: 7px; height: 7px; border-top: 1px solid #8d9196; border-right: 1px solid #8d9196; transform: rotate(45deg); }
-  .rates .quote { margin-top: 2rem; padding-top: 1.6rem; border-top: 1px solid #d9dce0; }
-  .pair { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem 4.5rem; }
-  .pair p { line-height: 1.4; }
-  .pair b { display: block; margin-bottom: .45rem; font-family: var(--serif); font-variation-settings: "opsz" 22; font-weight: 400; font-size: clamp(2.3rem, 4vw, 3.2rem); line-height: 1; letter-spacing: -.02em; color: var(--ink); }
 
   /* Watercolor frame with a law page inside */
   .wash {
@@ -172,10 +199,7 @@
   .doc { position: relative; background: #fff; border-radius: 10px; padding: 1.6rem 1.6rem 1.4rem; box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 12px 30px -14px rgba(20, 40, 70, .35); }
   .doc-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: .9rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); font-size: .8rem; color: #666; }
   .doc-top b { font-weight: 600; color: var(--ink); }
-  .law { font-family: var(--serif); font-size: 1.02rem; line-height: 1.6; color: #1d1d1d; }
-  .law .head { font-weight: 500; margin-bottom: .45rem; }
   .law .circ, .quote .circ { margin: 0 .3em; }
-  .law + .law { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px dashed var(--line); }
 
   .tag { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 500; color: var(--ok); white-space: nowrap; }
   .tag::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: currentColor; }
@@ -186,7 +210,6 @@
   .stat:first-child { padding-left: 0; border-left: 0; }
   .stat .num { font-family: var(--serif); font-size: clamp(2.6rem, 4vw, 3.3rem); line-height: 1; letter-spacing: -.02em; color: var(--ink); }
   .stat p { margin-top: 1.1rem; font-size: 1rem; line-height: 1.4; max-width: 15rem; }
-  .source { padding: 3.25rem 0 4.5rem; text-align: center; font-size: .82rem; color: var(--fade); }
 
   /* ---------- How many and how sure ---------- */
   .real { padding: 6.5rem 0 7rem; }
@@ -217,10 +240,8 @@
   .dark .stat { border-left-color: var(--line-dark); }
   .dark .stat .num { color: #fff; }
   .dark .stat p { color: #cfd2d5; }
-  .dark .source { padding: 2.75rem 0 0; color: var(--fade-dark); }
-  .dark .source a { color: #cfd2d5; }
   .story { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 4rem; align-items: center; margin-top: 4.5rem; padding: 5rem 0 6.5rem; border-top: 1px solid var(--line-dark); }
-  .story .statement { padding: 0; }
+  .story .statement { padding: 0; line-height: 1.2; }
   .story { scroll-margin-top: 5rem; }
   .people { display: grid; gap: .9rem; }
   .person { margin: 0; display: grid; grid-template-columns: 4.75rem 1fr; gap: 1.1rem; align-items: start; padding: 1.2rem 1.25rem; background: #2a2c2e; border-radius: 12px; }
@@ -263,7 +284,19 @@
     :root { --wrap: min(100% - 3rem, 76rem); }
     .links { display: none; }
     .how { grid-template-columns: 1fr; }
-    .proof { grid-template-columns: 1fr; justify-items: start; }
+    .kinds { padding: 1.3rem 1.4rem .6rem; }
+    .kinds .grid { margin-top: 0; grid-template-columns: 1fr; gap: 0; }
+    .kinds details, .kinds details + details { margin: 0; border-bottom: 1px solid var(--line); }
+    .kinds .grid > div:last-child details:last-child { border-bottom: 0; }
+    .kinds summary { display: flex; justify-content: space-between; padding: .85rem 0; cursor: pointer; }
+    .kinds summary span { display: inline; font-weight: 400; color: #777c82; }
+    .kinds summary span::after { content: "+"; display: inline-block; width: 1.4rem; text-align: right; font-family: var(--serif); font-size: 1.2rem; line-height: 1; }
+    .kinds details[open] summary span::after { content: "\2013"; }
+    .key b { width: 100%; }
+    .kinds ul { margin: -.2rem 0 1rem; }
+    .types { padding-right: 0; }
+    .type .eg { margin: .3rem 0 1.4rem; min-height: 0; padding: 1.1rem; }
+    .step .wash { min-height: 0; }
     .cta-card { grid-template-columns: 1fr; padding: 3rem 1.75rem; border-radius: 28px; }
     .doodle { max-width: 16rem; justify-self: start; }
     .story { grid-template-columns: 1fr; gap: 2.5rem; }
@@ -275,23 +308,25 @@
     .logo { font-size: 1.4rem; }
     .hero { padding: 4rem 0 4.5rem; }
     .sub { font-size: 1.02rem; }
-    .ask { margin-top: 3rem; }
     .tiles { grid-template-columns: 1fr 1fr; }
     .tile { min-height: 8rem; font-size: .9rem; }
     .tile img { width: 6rem; height: 3.6rem; }
     .statement { padding: 4rem 0 4.5rem; }
     .sec { padding: 4.5rem 0; }
-    .how { margin-top: 2.5rem; gap: 1rem; }
+    .how { gap: 1rem; }
     .step { padding: .6rem .6rem 1.6rem; border-radius: 16px; }
     .wash { min-height: 0; padding: 1.1rem .8rem; border-radius: 11px; }
-    .proof { padding: 1.6rem 1.4rem 1.7rem; border-radius: 16px; }
+    .kinds { margin-top: 2.25rem; border-radius: 16px; }
+    .how { margin-top: 1rem; }
     .mini { font-size: .9rem; }
     .mini td:last-child { white-space: normal; }
-    .type { grid-template-columns: minmax(0, 1fr) auto; }
+    .type summary { grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 1rem; }
     .type .nm { grid-area: 1 / 1; }
-    .type .qt { grid-area: 1 / 2; font-size: 1.4rem; }
-    .type .eg { grid-area: 2 / 1 / 3 / 3; margin-top: .35rem; font-size: .95rem; }
-    .type .br { grid-area: 3 / 1 / 4 / 3; }
+    .type .qt { grid-area: 1 / 2; }
+    .type .br { grid-area: 2 / 1 / 3 / 3; }
+    .eg p { font-size: 1.2rem; }
+    .eg .doc { padding: 1.2rem 1.2rem 1.25rem; }
+    .so { font-size: 1.25rem; }
     .lead { font-size: 1.05rem; }
     .total { grid-template-columns: 1fr; margin-top: 2.25rem; }
     .total p { font-size: 1.08rem; }
@@ -303,7 +338,6 @@
     .unit { padding: .85rem 1.1rem .95rem; }
     .arr { width: 1px; height: 1.1rem; margin-left: 1.5rem; align-self: flex-start; }
     .arr::after { right: -3px; top: auto; bottom: 0; transform: rotate(135deg); }
-    .pair { gap: 1.5rem 3rem; }
     .doc { padding: 1.2rem 1.1rem 1.1rem; }
     .stats { grid-template-columns: 1fr; }
     .stat, .stat:first-child { padding: 1.5rem 0; border-left: 0; border-top: 1px solid #d3d6da; }
@@ -360,25 +394,24 @@
   <section class="hero">
     <div class="wrap">
       <h1 class="rv">Radome <span class="ink circ" style="--d:.5s">klaidų<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M34 9 C 86 -1, 172 3, 194 24 C 208 42, 150 58, 92 56 C 32 54, 3 45, 6 28 C 9 14, 44 5, 76 4"/></svg></span> Lietuvos įstatymuose</h1>
-      <p class="sub">Per savaitgalį su dirbtiniu intelektu perskaitėme visus galiojančius Lietuvos įstatymus ir kodeksus, apie 30 000 puslapių. Radome 13 488 galimas klaidas.</p>
+      <p class="sub">Per savaitgalį su dirbtiniu intelektu patikrinome visus galiojančius Lietuvos įstatymus. Radome 13 488 galimas klaidas.</p>
 
-      <p class="ask">Ką radome?</p>
       <div class="tiles rv">
-        <a class="tile" href="radiniai.html">
+        <a class="tile" href="radiniai.html#ref">
           <img src="img/icons/panaikinti.webp" alt="" width="120" height="72" loading="lazy" style="--i:0">
-          Nuorodos į panaikintus straipsnius
+          Nuorodos į niekur
         </a>
-        <a class="tile" href="radiniai.html">
+        <a class="tile" href="radiniai.html#date">
           <img src="img/icons/terminas.webp" alt="" width="120" height="72" loading="lazy" style="--i:1">
-          Terminai, kurių niekur nėra
+          Neįmanomos datos
         </a>
-        <a class="tile" href="radiniai.html">
+        <a class="tile" href="radiniai.html#contra">
           <img src="img/icons/prieciai.webp" alt="" width="120" height="72" loading="lazy" style="--i:2">
-          Taisyklės, kurios prieštarauja viena kitai
+          Priešingos taisyklės
         </a>
-        <a class="tile" href="radiniai.html">
+        <a class="tile" href="radiniai.html#text">
           <img src="img/icons/etar.webp" alt="" width="120" height="72" loading="lazy" style="--i:3">
-          Klaidos oficialiame e-tar tekste
+          Supainioti žodžiai
         </a>
       </div>
       <div class="cta"><a class="pill lg" href="radiniai.html">Žiūrėti visas klaidas</a></div>
@@ -389,20 +422,18 @@
   <section class="dark band">
     <div class="wrap">
       <div class="stats">
-        <div class="stat rv"><div class="num"><span class="ink under" style="--d:.4s">7,4 mln.<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></span></div><p>žodžių: visi 908 galiojantys įstatymai ir kodeksai</p></div>
-        <div class="stat"><div class="num">220 tūkst.</div><p>nuorodų patikrino programa, ne tik įstatymuose, bet ir 164 970 kitų teisės aktų</p></div>
-        <div class="stat"><div class="num">13 488</div><p>galimos klaidos, 613 iš jų jau sulygintos su oficialiu tekstu</p></div>
+        <div class="stat rv"><div class="num"><span class="ink under" style="--d:.4s">7,4 mln.<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></span></div><p>žodžių visuose 908 įstatymuose ir kodeksuose</p></div>
+        <div class="stat"><div class="num">220 tūkst.</div><p>patikrintų nuorodų</p></div>
+        <div class="stat"><div class="num">165 tūkst.</div><p>kitų teisės aktų, kurių nuorodas irgi patikrinome</p></div>
       </div>
-      <p class="source">Įstatymų redakcijos iš e-tar.lt (2026 m. gruodžio 11–13 d.), kiti teisės aktai iš registro atvirų duomenų (gruodžio 15 d.). <a href="metodika.html">Kaip tai padarėme</a></p>
       <div class="story" id="mes">
-        <p class="statement rv">Esame du studentai. <span class="fade">Įstatymus rengia ir tikrina žmonės, kuriems už tai moka. Bet viena klaida Civiliniame kodekse stovi <span class="ink under" style="--d:.5s">nuo 2017 metų<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7 C 50 2, 90 11, 130 6 S 185 5, 198 8"/></svg></span>, ir jos iki šiol niekas nepataisė. Mums prireikė savaitgalio.</span></p>
+        <p class="statement rv">Esame du studentai. <span class="fade">Viena klaida Civiliniame kodekse stovi <span class="ink under" style="--d:.5s">nuo 2017 metų<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7 C 50 2, 90 11, 130 6 S 185 5, 198 8"/></svg></span>. Mums ją rasti užteko savaitgalio.</span></p>
           <div class="people">
             <figure class="person">
               <div class="ph"><img src="img/autoriai/gontier.webp" alt="Andrius Viljamas Gontier" width="88" height="88" loading="lazy"></div>
               <figcaption>
                 <b>Andrius Viljamas Gontier</b>
                 <span class="role">Teisės studentas, jaunesnysis teisininkas</span>
-                <p>Atsakingas už teisinę pusę: kaip skirstyti radinius ir kurie iš jų tikrai yra klaidos.</p>
                 <a href="https://www.linkedin.com/in/andrius-viljamas-gontier/" rel="noopener">LinkedIn</a>
               </figcaption>
             </figure>
@@ -411,7 +442,6 @@
               <figcaption>
                 <b>Mykolas Miškinis</b>
                 <span class="role">Kuria produktus su dirbtiniu intelektu</span>
-                <p>Sukūrė sistemą, kuri perskaitė visus 908 įstatymus ir sutikrino 164 970 kitų aktų nuorodas.</p>
                 <a href="https://www.linkedin.com/in/mykolas-miskinis/" rel="noopener">LinkedIn</a>
               </figcaption>
             </figure>
@@ -423,99 +453,114 @@
   <!-- How -->
   <section class="grey" id="kaip">
     <div class="wrap sec">
-      <h2 class="h2 wide">Kaip ieškojome klaidų? <span class="fade">Pirmiausia surašėme, kokių klaidų ieškosime. Tada jų ieškojome visuose įstatymuose.</span></h2>
+      <h2 class="h2 wide">Kaip ieškojome klaidų? <span class="fade">Galimas klaidas suskirstėme į 24 rūšis. Pagal jas visus įstatymus patikrino programa, tada dirbtinis intelektas.</span></h2>
+
+      <div class="kinds">
+        <p class="key"><b>24 klaidų rūšys</b><span><i class="p"></i>programa</span><span><i class="a"></i>dirbtinis intelektas</span></p>
+        <div class="grid">
+        <div>
+          <details open><summary>Bloga nuoroda<span>9</span></summary><ul><li><i class="p"></i><span class="sr">Programa: </span>Į panaikintą straipsnį</li><li><i class="p"></i><span class="sr">Programa: </span>Į straipsnį, kurio nėra</li><li><i class="p"></i><span class="sr">Programa: </span>Į negaliojantį įstatymą</li><li><i class="p"></i><span class="sr">Programa: </span>Į senąjį įstatymą vietoj naujojo</li><li><i class="p"></i><span class="sr">Programa: </span>Į perkeltą tekstą</li><li><i class="p"></i><span class="sr">Programa: </span>Į save pačią</li><li><i class="p"></i><span class="sr">Programa: </span>Su klaidinga data ar numeriu</li><li><i class="p"></i><span class="sr">Programa: </span>Teisinis pagrindas, kurio nebėra</li><li><i class="a"></i><span class="sr">Dirbtinis intelektas: </span>Į straipsnį apie ką kita</li></ul></details>
+        </div>
+        <div>
+          <details open><summary>Teksto klaida<span>2</span></summary><ul><li><i class="p"></i><span class="sr">Programa: </span>Pakartotas žodis</li><li><i class="a"></i><span class="sr">Dirbtinis intelektas: </span>Praleistas ar supainiotas žodis</li></ul></details>
+          <details open><summary>Nevienodos sąvokos<span>3</span></summary><ul><li><i class="p"></i><span class="sr">Programa: </span>Sąvoka be apibrėžimo</li><li><i class="a"></i><span class="sr">Dirbtinis intelektas: </span>Vienas dalykas dviem vardais</li><li><i class="a"></i><span class="sr">Dirbtinis intelektas: </span>Sąvoka kita prasme</li></ul></details>
+        </div>
+        <div>
+          <details open><summary>Prieštaravimas<span>2</span></summary><ul><li><i class="a"></i><span class="sr">Dirbtinis intelektas: </span>Dvi priešingos taisyklės</li><li><i class="a"></i><span class="sr">Dirbtinis intelektas: </span>Nesutampantys skaičiai</li></ul></details>
+          <details open><summary>Institucijų painiava<span>3</span></summary><ul><li><i class="p"></i><span class="sr">Programa: </span>Institucija, kurios nebėra</li><li><i class="a"></i><span class="sr">Dirbtinis intelektas: </span>Institucija dviem vardais</li><li><i class="a"></i><span class="sr">Dirbtinis intelektas: </span>Pareiga, kurios niekam nepavesta</li></ul></details>
+        </div>
+        <div>
+          <details open><summary>Blogas terminas ar data<span>2</span></summary><ul><li><i class="p"></i><span class="sr">Programa: </span>Data, kurios nėra kalendoriuje</li><li><i class="p"></i><span class="sr">Programa: </span>Seniai praėjęs terminas</li></ul></details>
+          <details open><summary>Numeracijos klaida<span>2</span></summary><ul><li><i class="p"></i><span class="sr">Programa: </span>Pakartotas numeris</li><li><i class="p"></i><span class="sr">Programa: </span>Praleistas numeris</li></ul></details>
+          <details open><summary>Neaiškus pakeitimas<span>1</span></summary><ul><li><i class="p"></i><span class="sr">Programa: </span>Nenurodyta, kas pakeitė tekstą</li></ul></details>
+        </div>
+        </div>
+      </div>
 
       <div class="how">
         <article class="step">
-          <div class="wash">
-            <div class="doc">
-              <div class="doc-top"><b>Klaidų rūšys</b><span>Kas ieško</span></div>
-              <table class="mini">
-                <tr><td>Nuoroda į panaikintą straipsnį</td><td>programa</td></tr>
-                <tr><td>Nuoroda į straipsnį, kurio nėra</td><td>programa</td></tr>
-                <tr><td>Data, kurios nėra kalendoriuje</td><td>programa</td></tr>
-                <tr><td>Dvi priešingos taisyklės</td><td>DI</td></tr>
-                <tr><td>Sumaišyti žodžiai ir sąvokos</td><td>DI</td></tr>
-              </table>
-            </div>
-          </div>
-          <h3>1. Surašėme klaidų rūšis</h3>
-          <p>Kiekvienai rūšiai aprašėme, kas yra klaida, o kas ne. Pavyzdžiui, nuoroda į panaikintą straipsnį yra klaida, nebent pati nuostata tą straipsnį ir panaikina.</p>
+          <div class="wash"><div class="doc rv">
+            <div class="doc-top"><b>Civilinis kodeksas, 3.38 str.</b></div>
+            <table class="mini">
+              <tr><td>3.14 straipsnis</td><td class="yes">yra</td></tr>
+              <tr><td>3.13 straipsnis</td><td class="yes">yra</td></tr>
+              <tr><td><span class="ink circ" style="--d:.4s">3.21 straipsnis<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 6 C 90 -2, 176 2, 195 16 C 207 30, 150 39, 92 38 C 30 37, 2 31, 5 19 C 8 9, 40 4, 70 3"/></svg></span></td><td class="bad">panaikintas</td></tr>
+            </table>
+          </div></div>
+          <h3>1. Programa</h3>
+          <p>Tikslios taisyklės: ta pati nuoroda visada gauna tą patį atsakymą.</p>
         </article>
-
         <article class="step">
-          <div class="wash">
-            <div class="doc rv">
-              <div class="doc-top"><b>Civilinis kodeksas, 3.38 straipsnis</b></div>
-              <table class="mini">
-                <tr><td>1 dalis siunčia į 3.16 straipsnį</td><td class="yes">yra</td></tr>
-                <tr><td>2 dalis siunčia į 3.14 straipsnį</td><td class="yes">yra</td></tr>
-                <tr><td>3 dalis siunčia į 3.15 straipsnį</td><td class="yes">yra</td></tr>
-                <tr><td>4 dalis siunčia į 3.13 straipsnį</td><td class="yes">yra</td></tr>
-                <tr><td>5 dalis siunčia į <span class="ink circ" style="--d:0.4s">3.21 straipsnį<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 6 C 90 -2, 176 2, 195 16 C 207 30, 150 39, 92 38 C 30 37, 2 31, 5 19 C 8 9, 40 4, 70 3"/></svg></span></td><td class="bad">panaikintas</td></tr>
-              </table>
-            </div>
-          </div>
-          <h3>2. Programa patikrino nuorodas</h3>
-          <p>Daugiau kaip 220 000 nuorodų įstatymuose ir kituose teisės aktuose. Kiekvienai ji tikrino, ar nurodytas straipsnis yra ir ar jis buvo tą dieną, kai aktas priimtas. Tą pačią nuorodą ji visada įvertina vienodai.</p>
+          <div class="wash"><div class="doc rv">
+            <div class="doc-top"><b>Elektroninių ryšių įstatymas</b></div>
+            <p class="cap">Kada pranešti, kad reikia vertėjo?</p>
+            <table class="mini">
+              <tr><td>85 straipsnis</td><td><span class="ink circ" style="--d:.3s">10 darbo dienų<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 6 C 90 -2, 176 2, 195 16 C 207 30, 150 39, 92 38 C 30 37, 2 31, 5 19 C 8 9, 40 4, 70 3"/></svg></span></td></tr>
+              <tr><td>89 straipsnis</td><td><span class="ink circ" style="--d:.8s">14 darbo dienų<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 6 C 90 -2, 176 2, 195 16 C 207 30, 150 39, 92 38 C 30 37, 2 31, 5 19 C 8 9, 40 4, 70 3"/></svg></span></td></tr>
+            </table>
+          </div></div>
+          <h3>2. Dirbtinis intelektas</h3>
+          <p>Ieškojo klaidų, kurioms reikia suprasti prasmę.</p>
         </article>
-
         <article class="step">
-          <div class="wash">
-            <div class="doc rv">
-              <div class="doc-top"><b>Elektroninių ryšių įstatymas</b></div>
-              <div class="law"><p>85 straipsnis. Apie vertėjo poreikį pranešti „ne vėliau kaip likus <span class="ink circ" style="--d:0.3s">10 darbo dienų<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 6 C 90 -2, 176 2, 195 16 C 207 30, 150 39, 92 38 C 30 37, 2 31, 5 19 C 8 9, 40 4, 70 3"/></svg></span> iki posėdžio“.</p></div>
-              <div class="law"><p>89 straipsnis. Apie tą patį pranešti „ne vėliau kaip likus <span class="ink circ" style="--d:0.8s">14 darbo dienų<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 6 C 90 -2, 176 2, 195 16 C 207 30, 150 39, 92 38 C 30 37, 2 31, 5 19 C 8 9, 40 4, 70 3"/></svg></span> iki posėdžio“.</p></div>
-            </div>
-          </div>
-          <h3>3. Dirbtinis intelektas ieškojo to, ko programa nemato</h3>
-          <p>Programa nesupranta prasmės, todėl prieštaravimų, sumaišytų sąvokų ir praleistų žodžių pagal surašytas rūšis ieškojo dirbtinis intelektas. Kiekvieną iš 908 įstatymų jis perėjo visą, du atskirus kartus.</p>
-        </article>
-
-        <article class="step">
-          <div class="wash">
-            <div class="doc">
-              <div class="doc-top"><b>Civilinis kodeksas, 3.38 straipsnio 5 dalis</b></div>
-              <table class="mini">
-                <tr><td>Programa</td><td>3.21 straipsnio nebėra</td></tr>
-                <tr><td>Antra patikra</td><td>tai klaida</td></tr>
-                <tr><td>Oficialus tekstas</td><td>neteko galios 2017-01-01</td></tr>
-                <tr class="sum"><td>Rezultatas</td><td><span class="tag">Patikrinta</span></td></tr>
-              </table>
-            </div>
-          </div>
-          <h3>4. Rastas vietas patikrinome dar kartą</h3>
-          <p>Antra patikra matė visą straipsnį ir tuos, į kuriuos jis siunčia. Taip atmetėme daugiau kaip 3 200 vietų. 613 klaidų stipresnis DI modelis dar sulygino su oficialiu tekstu.</p>
+          <div class="wash"><div class="doc">
+            <div class="doc-top"><b>Civilinis kodeksas, 3.38 str.</b></div>
+            <table class="mini">
+              <tr><td>Antra patikra</td><td>klaida</td></tr>
+              <tr><td>Oficialus tekstas</td><td>klaida</td></tr>
+              <tr><td>Rezultatas</td><td><span class="tag">Patikrinta</span></td></tr>
+            </table>
+          </div></div>
+          <h3>3. Antra patikra</h3>
+          <p>Rastas vietas įvertinome iš naujo ir 3 240 atmetėme.</p>
         </article>
       </div>
-
-      <div class="proof rv">
-        <p class="big"><span class="ink under" style="--d:0.4s">1 104 iš 1 105<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></span></p>
-        <div>
-          <h3>Ar programa tikrai pastebi blogas nuorodas?</h3>
-          <p>Pasitikrinome: 259 įstatymuose patys sugadinome 1 105 nuorodas ir paleidome programą. Ji nepastebėjo tik vienos.</p>
-        </div>
-        <a class="pill" href="metodika.html">Visa metodika</a>
-      </div>
+      <div class="cta"><a class="pill" href="metodika.html">Visa metodika</a></div>
     </div>
   </section>
 
   <!-- Findings overall -->
   <section class="found" id="radome">
     <div class="wrap sec">
-      <h2 class="h2 wide">Ką radome? <span class="fade">13 488 galimas klaidas. Dažniausia yra nuoroda, kuri veda ne ten, kur turėtų.</span></h2>
+      <h2 class="h2 wide">Ką radome? <span class="fade">13 488 galimas klaidas.</span></h2>
       <div class="types">
-        <a class="type" href="radiniai.html#ref"><span class="nm">Bloga nuoroda</span><span class="eg">Civilinis kodeksas siunčia į 3.21 straipsnį, kurio nėra nuo 2017 metų.</span><span class="qt">5 837</span><span class="br"><i style="width:100.0%"></i></span></a>
-        <a class="type" href="radiniai.html#text"><span class="nm">Teksto klaida</span><span class="eg">Kriminalinės žvalgybos dokumentas prokurorui „parduodamas“, nors turėtų būti „perduodamas“.</span><span class="qt">2 233</span><span class="br"><i style="width:38.3%"></i></span></a>
-        <a class="type" href="radiniai.html#term"><span class="nm">Nevienodos sąvokos</span><span class="eg">Centrinių kredito unijų įstatymas liepia stebėti „banko veiklą“, nors kalba apie kredito uniją.</span><span class="qt">1 253</span><span class="br"><i style="width:21.5%"></i></span></a>
-        <a class="type" href="radiniai.html#date"><span class="nm">Blogas terminas ar data</span><span class="eg">Pensijos dalį liepta baigti mokėti birželio 31 dieną. Tokios dienos nėra.</span><span class="qt">1 144</span><span class="br"><i style="width:19.6%"></i></span></a>
-        <a class="type" href="radiniai.html#contra"><span class="nm">Prieštaravimas</span><span class="eg">2021 metų biudžeto įstatymas patvirtina 2020 metų biudžetą.</span><span class="qt">956</span><span class="br"><i style="width:16.4%"></i></span></a>
-        <a class="type" href="radiniai.html#upd"><span class="nm">Neaiškus pakeitimas</span><span class="eg">Straipsnio tekstas pasikeitė, bet nenurodyta, kuris įstatymas jį pakeitė.</span><span class="qt">650</span><span class="br"><i style="width:11.1%"></i></span></a>
-        <a class="type" href="radiniai.html#body"><span class="nm">Institucijų painiava</span><span class="eg">Sveikatos sistemos įstatymas mini Valstybinę veterinarijos tarnybą, o tokios nebėra.</span><span class="qt">630</span><span class="br"><i style="width:10.8%"></i></span></a>
-        <a class="type" href="radiniai.html#num"><span class="nm">Numeracijos klaida</span><span class="eg">Bausmių vykdymo kodekso 48 straipsnyje yra dvi penktosios dalys.</span><span class="qt">612</span><span class="br"><i style="width:10.5%"></i></span></a>
-        <a class="type" href="radiniai.html#other"><span class="nm">Kita</span><span class="eg">Vietos, kurių nepavyko priskirti kitoms rūšims.</span><span class="qt">173</span><span class="br"><i style="width:3.0%"></i></span></a>
+        <details class="type" name="rusis" open>
+          <summary><span class="nm">Bloga nuoroda</span><span class="br"><i style="width:100.0%"></i></span><span class="qt">5 837</span></summary>
+          <div class="eg wash"><div class="doc"><div class="doc-top"><b>Civilinis kodeksas, 3.38 str.</b></div><p>Nurodytas <span class="ink circ" style="--d:.4s">3.21 straipsnis<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 6 C 90 -2, 176 2, 195 16 C 207 30, 150 39, 92 38 C 30 37, 2 31, 5 19 C 8 9, 40 4, 70 3"/></svg></span> panaikintas 2017 metais.</p><a href="radiniai.html#ref">Žiūrėti šias klaidas</a></div></div>
+        </details>
+        <details class="type" name="rusis">
+          <summary><span class="nm">Teksto klaida</span><span class="br"><i style="width:38.3%"></i></span><span class="qt">2 233</span></summary>
+          <div class="eg wash"><div class="doc"><div class="doc-top"><b>Kriminalinės žvalgybos įstatymas, 13 str.</b></div><p>Dokumentai prokurorui <span class="ink circ" style="--d:.4s">„parduodami“<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 6 C 90 -2, 176 2, 195 16 C 207 30, 150 39, 92 38 C 30 37, 2 31, 5 19 C 8 9, 40 4, 70 3"/></svg></span> vietoj „perduodami“.</p><a href="radiniai.html#text">Žiūrėti šias klaidas</a></div></div>
+        </details>
+        <details class="type" name="rusis">
+          <summary><span class="nm">Nevienodos sąvokos</span><span class="br"><i style="width:21.5%"></i></span><span class="qt">1 253</span></summary>
+          <div class="eg wash"><div class="doc"><div class="doc-top"><b>Centrinių kredito unijų įstatymas, 49 str.</b></div><p>Liepia stebėti <span class="ink circ" style="--d:.4s">„banko veiklą“<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 6 C 90 -2, 176 2, 195 16 C 207 30, 150 39, 92 38 C 30 37, 2 31, 5 19 C 8 9, 40 4, 70 3"/></svg></span> vietoj kredito unijos veiklos.</p><a href="radiniai.html#term">Žiūrėti šias klaidas</a></div></div>
+        </details>
+        <details class="type" name="rusis">
+          <summary><span class="nm">Blogas terminas ar data</span><span class="br"><i style="width:19.6%"></i></span><span class="qt">1 144</span></summary>
+          <div class="eg wash"><div class="doc"><div class="doc-top"><b>Pareigūnų pensijų dalies išmokėjimo įstatymas, 6 str.</b></div><p>„Baigiama mokėti 2009 m. <span class="ink circ" style="--d:.4s">birželio 31 d.<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 6 C 90 -2, 176 2, 195 16 C 207 30, 150 39, 92 38 C 30 37, 2 31, 5 19 C 8 9, 40 4, 70 3"/></svg></span>“</p><a href="radiniai.html#date">Žiūrėti šias klaidas</a></div></div>
+        </details>
+        <details class="type" name="rusis">
+          <summary><span class="nm">Prieštaravimas</span><span class="br"><i style="width:16.4%"></i></span><span class="qt">956</span></summary>
+          <div class="eg wash"><div class="doc"><div class="doc-top"><b>2021 metų biudžeto įstatymas, 1 str.</b></div><p>Patvirtina <span class="ink circ" style="--d:.4s">2020 metų<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 6 C 90 -2, 176 2, 195 16 C 207 30, 150 39, 92 38 C 30 37, 2 31, 5 19 C 8 9, 40 4, 70 3"/></svg></span> biudžetą.</p><a href="radiniai.html#contra">Žiūrėti šias klaidas</a></div></div>
+        </details>
+        <details class="type" name="rusis">
+          <summary><span class="nm">Neaiškus pakeitimas</span><span class="br"><i style="width:11.1%"></i></span><span class="qt">650</span></summary>
+          <div class="eg wash"><div class="doc"><div class="doc-top"><b>Dažniausias atvejis</b></div><p>Straipsnio tekstas pasikeitė, bet nenurodyta, kuris įstatymas jį pakeitė.</p><a href="radiniai.html#upd">Žiūrėti šias klaidas</a></div></div>
+        </details>
+        <details class="type" name="rusis">
+          <summary><span class="nm">Institucijų painiava</span><span class="br"><i style="width:10.8%"></i></span><span class="qt">630</span></summary>
+          <div class="eg wash"><div class="doc"><div class="doc-top"><b>Sveikatos sistemos įstatymas, 83 str.</b></div><p>Minima Valstybinė <span class="ink circ" style="--d:.4s">veterinarijos tarnyba<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 6 C 90 -2, 176 2, 195 16 C 207 30, 150 39, 92 38 C 30 37, 2 31, 5 19 C 8 9, 40 4, 70 3"/></svg></span> taip nebesivadina.</p><a href="radiniai.html#body">Žiūrėti šias klaidas</a></div></div>
+        </details>
+        <details class="type" name="rusis">
+          <summary><span class="nm">Numeracijos klaida</span><span class="br"><i style="width:10.5%"></i></span><span class="qt">612</span></summary>
+          <div class="eg wash"><div class="doc"><div class="doc-top"><b>Bausmių vykdymo kodeksas, 48 str.</b></div><p>Straipsnyje yra <span class="ink circ" style="--d:.4s">dvi penktosios<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 6 C 90 -2, 176 2, 195 16 C 207 30, 150 39, 92 38 C 30 37, 2 31, 5 19 C 8 9, 40 4, 70 3"/></svg></span> dalys.</p><a href="radiniai.html#num">Žiūrėti šias klaidas</a></div></div>
+        </details>
+        <details class="type" name="rusis">
+          <summary><span class="nm">Kita</span><span class="br"><i style="width:3.0%"></i></span><span class="qt">173</span></summary>
+          <div class="eg wash"><div class="doc"><p>Vietos, kurių nepavyko priskirti kitoms rūšims.</p><a href="radiniai.html#other">Žiūrėti šias klaidas</a></div></div>
+        </details>
       </div>
-      <div class="cta"><a class="pill" href="radiniai.html">Žiūrėti visas klaidas</a></div>
     </div>
   </section>
 
@@ -524,32 +569,32 @@
     <div class="wrap sec">
       <div class="ex-head">
         <h2 class="h2 wide">Ta pati sutartis ir galioja, ir negalioja. <span class="fade">Taip parašyta Civilinio kodekso 1.68 straipsnyje.</span></h2>
-        <p class="lead">Įsivaizduokite, kad susitarėte: „Pirksiu tavo butą, jei bankas duos paskolą.“ Bet jau pasirašant aišku, kad paskolos nebus ir būti negali. Ar butą pirkti reikia?</p>
+        <p class="lead">„Pirksiu tavo butą, jei bankas duos paskolą.“ Jau pasirašant aišku, kad paskolos būti negali. Ar pirkti reikia?</p>
       </div>
 
       <div class="versus rv">
         <div class="side">
           <p class="where">Pagal 2 dalį</p>
           <p class="ans">Reikia</p>
-          <p class="mean">Sutartis galioja taip, lyg sąlygos apie paskolą joje nebūtų.</p>
+          <p class="mean">Sutartis galioja, lyg sąlygos nebūtų.</p>
           <p class="quote">„Jeigu sandorio sudarymo metu buvo aišku, kad sąlygos neatsiras, tai sandoris laikomas <span class="ink circ" style="--d:0.3s">besąlyginiu<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 6 C 90 -2, 176 2, 195 16 C 207 30, 150 39, 92 38 C 30 37, 2 31, 5 19 C 8 9, 40 4, 70 3"/></svg></span>, kai ta sąlyga atidedamoji…“</p>
         </div>
         <div class="side">
           <p class="where">Pagal 3 dalį</p>
           <p class="ans">Nereikia</p>
-          <p class="mean">Sutartis negalioja nuo pat pradžių.</p>
+          <p class="mean">Sutartis negalioja.</p>
           <p class="quote">„Jeigu atidedamosios sąlygos objektyviai negali būti, tai sandoris yra <span class="ink circ" style="--d:0.8s">niekinis<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 6 C 90 -2, 176 2, 195 16 C 207 30, 150 39, 92 38 C 30 37, 2 31, 5 19 C 8 9, 40 4, 70 3"/></svg></span>…“</p>
         </div>
       </div>
 
-      <div class="after">
-        <h3>Dėl šio straipsnio bankas jau buvo pralaimėjęs bylą</h3>
+      <details class="fold">
+        <summary>Dėl šio straipsnio bankas jau buvo pralaimėjęs bylą</summary>
         <ol class="line">
           <li><b>2013 m.</b><span>SEB bankas buvo sutikęs sujungti įkeistus sklypus tik su sąlyga, kad liks pirmas eilėje atgauti skolą. Sąlyga neišsipildė, bet apeliacinis teismas sutikimą pripažino besąlyginiu.</span></li>
           <li><b>2014 m.</b><span>Aukščiausiasis Teismas tą sprendimą panaikino.</span></li>
           <li><b>Šiandien</b><span>Straipsnio tekstas toks pat.</span></li>
         </ol>
-      </div>
+      </details>
       <p class="foot"><span class="tag">Patikrinta</span><a href="https://www.e-tar.lt/portal/lt/legalAct/TAR.8A39C83848CB/asr">Kodekso tekstas e-tar.lt</a><a href="https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=4cd7966a-0827-42ed-912a-94ea670bfd82">Aukščiausiojo Teismo nutartis</a></p>
     </div>
   </section>
@@ -559,7 +604,7 @@
     <div class="wrap sec">
       <div class="ex-head">
         <h2 class="h2 wide">Para arešto verta arba 9, arba 12 valandų darbų. <span class="fade">Baudžiamojo kodekso 65 straipsnyje skaičiai nesutampa.</span></h2>
-        <p class="lead">Teismas gali vieną bausmę pakeisti kita. Kodekse tam yra lentelė, panaši į valiutų kursus. Tik šioje lentelėje atsakymas priklauso nuo to, kuriuo keliu skaičiuosite.</p>
+        <p class="lead">Teismas gali vieną bausmę pakeisti kita. Kiek valandų išeis, priklauso nuo to, kaip skaičiuosite.</p>
       </div>
 
       <div class="rates rv">
@@ -571,14 +616,13 @@
           <p class="where">Keičiant per baudą</p>
           <div class="path"><span class="unit"><b>1</b> para arešto</span><span class="arr" aria-hidden="true"></span><span class="unit"><b>6</b> MGL bauda</span><span class="arr" aria-hidden="true"></span><span class="unit last"><b><span class="ink circ" style="--d:0.9s">12<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 6 C 90 -2, 176 2, 195 16 C 207 30, 150 39, 92 38 C 30 37, 2 31, 5 19 C 8 9, 40 4, 70 3"/></svg></span></b> valandų viešųjų darbų</span></div>
         </div>
-        <p class="quote">„2) viena arešto para prilyginama: a) šešių MGL dydžio baudai (1:6); b) devynioms viešųjų darbų valandoms (1:9)…<br>4) vieno MGL dydžio bauda prilyginama dviem viešųjų darbų valandoms.“</p>
       </div>
 
-      <div class="after">
-        <h3>Nuo to priklauso, kiek žmogus sėdės</h3>
-        <p class="lead">Kai teismas sudeda bausmes, 90 valandų viešųjų darbų gali virsti:</p>
-        <div class="pair"><p><b>10 parų</b>arešto pagal šią eilutę</p><p><b>7,5 paros</b>arešto pagal likusią lentelę</p></div>
-      </div>
+      <p class="so">Kai bausmės sudedamos, tos pačios 90 valandų darbų gali virsti <b>10 arba 7,5 paros</b> arešto.</p>
+      <details class="fold">
+        <summary>Kas parašyta kodekse</summary>
+        <p class="quote">„2) viena arešto para prilyginama: a) šešių MGL dydžio baudai (1:6); b) devynioms viešųjų darbų valandoms (1:9)…<br>4) vieno MGL dydžio bauda prilyginama dviem viešųjų darbų valandoms.“</p>
+      </details>
       <p class="foot"><span class="tag">Patikrinta</span><a href="https://www.e-tar.lt/portal/lt/legalAct/TAR.2B866DFF7D43/asr">Kodekso tekstas e-tar.lt</a></p>
     </div>
   </section>
@@ -587,7 +631,7 @@
   <section class="dark" id="tikra">
     <div class="wrap real">
       <h2 class="h2">Kiek klaidų iš viso ir koks jų patikimumas?</h2>
-      <div class="total rv"><span class="num"><span class="ink under" style="--d:0.4s">13 488<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></span></span><p><b>galimos klaidos iš viso.</b> Daugiau nei pusę jų, 7 156, kaip klaidas patvirtino ir antra patikra. 613 iš šių dar patikrino stipresnis DI modelis.</p></div>
+      <div class="total rv"><span class="num"><span class="ink under" style="--d:0.4s">13 488<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></span></span><p><b>galimos klaidos iš viso.</b> 7 156 patvirtino antra patikra, 613 iš jų – dar ir stipresnis DI modelis.</p></div>
       <div class="bar" role="img" aria-label="Iš 13 488 galimų klaidų: 613 patikrinta, 6 543 tikėtinos klaidos, 6 332 reikia pažiūrėti">
         <div class="track"><span class="ok"></span><span class="no"></span><span class="weak"></span></div>
       </div>
@@ -595,17 +639,17 @@
         <div>
           <p class="big">613</p>
           <h3><span class="sq" style="background:#3f9b5e"></span>Patikrinta</h3>
-          <p>Stipresnis DI modelis sulygino vietą su oficialiu tekstu ir patvirtino klaidą. Pavyzdžiui, nurodyto straipsnio nebėra arba datos nesutampa.</p>
+          <p>Stipresnis DI modelis sulygino vietą su oficialiu tekstu ir patvirtino klaidą.</p>
         </div>
         <div>
-          <p class="big">6 543</p>
+          <p class="big">6 543</p>
           <h3><span class="sq" style="background:#d9822b"></span>Tikėtina klaida</h3>
-          <p>Dvi atskiros patikros sutaria, kad tai klaida, bet su oficialiu tekstu jos dar nelyginome. Dalis pasirodys ne klaidos.</p>
+          <p>Dvi patikros sutaria, kad tai klaida. Su oficialiu tekstu dar nelyginta, dalis pasirodys ne klaidos.</p>
         </div>
         <div>
-          <p class="big">6 332</p>
+          <p class="big">6 332</p>
           <h3><span class="sq" style="background:#6b7075"></span>Reikia pažiūrėti</h3>
-          <p>Silpnesnis ženklas: antra patikra abejojo arba programa negalėjo tiksliai nustatyti. Čia bus daug ne klaidų.</p>
+          <p>Antra patikra abejojo arba programa negalėjo nustatyti. Čia bus daug ne klaidų.</p>
         </div>
       </div>
       <div class="cta"><a class="pill light" href="radiniai.html">Žiūrėti visas klaidas</a></div>
@@ -618,13 +662,13 @@
       <div class="cta-card">
         <div>
           <h2>Norite padėti?</h2>
-          <p>Jei radote klaidą, kurios mes nepastebėjome, ar manote, kad kuris nors mūsų radinys neteisingas, parašykite mums arba pataisykite GitHub'e. Teisininkai šio sąrašo dar neperžiūrėjo, todėl jų ir teisės studentų laukiame labiausiai.</p>
+          <p>Radote klaidą arba matote, kur klystame mes? Parašykite. Labiausiai laukiame teisininkų, nes jie šio sąrašo dar neperžiūrėjo.</p>
           <div class="btns">
             <!-- TODO: įrašyti el. pašto adresą -->
             <a class="pill lg" href="#padeti">Parašyti mums</a>
             <a class="pill ghost lg" href="https://github.com/MykolasMi/lithuanian-law">Kodas GitHub'e</a>
           </div>
-          <p class="lic">Kodas atviras (MIT licencija), duomenys irgi (CC BY 4.0). Naudokite, tik paminėkite, iš kur paėmėte.</p>
+          <p class="lic">Kodas atviras (MIT), duomenys irgi (CC BY 4.0).</p>
         </div>
         <svg class="doodle rv" viewBox="0 0 320 240" aria-hidden="true">
           <path pathLength="1" style="--d:.2s" d="M60 70 C 70 30, 200 10, 262 52 C 318 92, 270 176, 170 186 C 80 194, 22 150, 40 100 C 50 72, 90 58, 120 56"/>
@@ -658,6 +702,21 @@
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -12% 0px" });
     els.forEach(function (el) { io.observe(el); });
+  })();
+  (function () {
+    var wide = window.matchMedia("(min-width: 1001px)");
+    // The list of types is open on a computer and folded on a phone.
+    function fold() { document.querySelectorAll(".kinds details").forEach(function (d) { d.open = wide.matches; }); }
+    fold(); wide.addEventListener("change", fold);
+    // One example at a time; on a computer pointing at a row is enough.
+    var rows = [].slice.call(document.querySelectorAll(".type"));
+    function show(d) { rows.forEach(function (x) { x.open = x === d; }); }
+    rows.forEach(function (d) {
+      var s = d.querySelector("summary");
+      s.addEventListener("mouseenter", function () { if (wide.matches) show(d); });
+      s.addEventListener("click", function (e) { if (wide.matches) { e.preventDefault(); show(d); } });
+    });
+    wide.addEventListener("change", function () { if (wide.matches && !rows.some(function (d) { return d.open; })) show(rows[0]); });
   })();
 </script>
 </body>
