@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ltlaw – klaidos Lietuvos įstatymuose</title>
+<meta name="description" content="Du studentai per savaitgalį su dirbtiniu intelektu perskaitė visus galiojančius Lietuvos įstatymus ir pažymėjo 13 488 vietas, kur gali būti klaida. 613 jau sutikrinta su oficialiu tekstu. Viskas vieša, galite pasitikrinti patys.">
+<meta property="og:title" content="ltlaw – klaidos Lietuvos įstatymuose">
+<meta property="og:description" content="Du studentai per savaitgalį su dirbtiniu intelektu perskaitė visus galiojančius Lietuvos įstatymus ir pažymėjo 13 488 vietas, kur gali būti klaida. 613 jau sutikrinta su oficialiu tekstu. Viskas vieša, galite pasitikrinti patys.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --grey: #f3f4f6;
+    --dark: #222425;
+    --ink: #000000;
+    --text: #222425;
+    --fade: #84888d;
+    --fade-dark: #8b8f94;
+    --line: #e2e4e8;
+    --line-dark: #3a3d3f;
+    --pen: #d4302a;
+    --pen-light: #ff6a5c;
+    --ok: #1f7a3a;
+    --wait: #b5600b;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+    --wrap: min(100% - 7.5rem, 76rem);
+  }
+  * { box-sizing: border-box; }
+  em, i { font-style: normal; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--white); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.4; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  p, h1, h2, h3, h4 { margin: 0; }
+  .wrap { width: var(--wrap); margin: 0 auto; }
+  .fade { color: var(--fade); }
+  h1, h2, .ask, .statement, .stat .num, .card h3 { font-variation-settings: "opsz" 22; }
+  .dark .fade { color: var(--fade-dark); }
+
+  /* ---------- Buttons ---------- */
+  .pill { display: inline-flex; align-items: center; gap: .4rem; padding: .55rem 1.05rem .6rem; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: #fff; font-family: var(--sans); font-size: 1rem; font-weight: 500; letter-spacing: .01em; line-height: 1.3; text-decoration: none; white-space: nowrap; transition: background .2s, color .2s; }
+  .pill:hover { background: #333; border-color: #333; }
+  .pill.ghost { background: transparent; color: var(--ink); }
+  .pill.ghost:hover { background: var(--ink); color: #fff; }
+  .pill.lg { padding: .7rem 1.35rem .75rem; }
+
+  /* ---------- Nav ---------- */
+  .nav { position: sticky; top: 0; z-index: 10; background: rgba(255, 255, 255, .96); border-bottom: 1px solid var(--line); backdrop-filter: saturate(1.4) blur(8px); }
+  .nav .wrap { height: 4rem; display: flex; align-items: center; gap: 2.25rem; }
+  .logo { position: relative; display: inline-block; text-decoration: none; color: var(--ink); font-family: var(--serif); font-variation-settings: "opsz" 22; font-weight: 500; font-size: 1.55rem; line-height: 1; letter-spacing: -.035em; white-space: nowrap; }
+  .logo svg { position: absolute; left: -3px; bottom: -7px; width: calc(100% + 6px); height: 8px; overflow: visible; filter: url(#pen-tex); }
+  .logo path { fill: none; stroke: var(--pen); stroke-width: 2.6; stroke-linecap: round; }
+  .links { display: flex; gap: 1.75rem; font-size: .92rem; }
+  .links a { text-decoration: none; color: #222; white-space: nowrap; }
+  .links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .links a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--pen); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .nav .right { margin-left: auto; display: flex; gap: .5rem; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 6.5rem 0 6rem; text-align: center; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.7rem, 5.2vw, 4.4rem); line-height: 1.02; letter-spacing: -.02em; color: var(--ink); max-width: 11.5em; margin: 0 auto; }
+  .sub { max-width: 34rem; margin: 1.6rem auto 0; font-size: 1.12rem; line-height: 1.5; color: #222; }
+  .ask { margin-top: 4.5rem; font-family: var(--serif); font-size: 1.3rem; color: var(--ink); }
+  .tiles { margin: 1.4rem auto 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; max-width: 52rem; }
+  .tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9rem; min-height: 9.5rem; padding: 1.25rem 1rem; background: var(--grey); border-radius: 12px; text-decoration: none; color: var(--ink); font-size: .95rem; line-height: 1.3; transition: background .2s; }
+  .tile:hover { background: #e9ebee; }
+  .tile img { width: 7.5rem; height: 4.5rem; object-fit: contain; transition: opacity .5s ease calc(.15s + var(--i) * .12s), transform .5s ease calc(.15s + var(--i) * .12s); }
+  .tiles.rv:not(.on) img { opacity: 0; transform: translateY(6px); }
+  .hero .cta { margin-top: 1.75rem; }
+
+  /* ---------- Red pen ---------- */
+  .ink { position: relative; white-space: nowrap; }
+  .ink > svg { position: absolute; pointer-events: none; overflow: visible; }
+  .pen path, .ink path, .doodle path { fill: none; stroke: var(--pen); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1s cubic-bezier(.65, .05, .3, 1) var(--d, .2s); }
+  .dark .ink path { stroke: var(--pen-light); }
+  .ink > svg, svg.pen, svg.doodle { filter: url(#pen-tex); }
+  .ink path, .pen path:not(.base) { stroke-width: 2.8; }
+  .note { filter: url(#hand-tex); }
+  .circ > svg { left: -9px; top: -6px; width: calc(100% + 18px); height: calc(100% + 12px); }
+  .under > svg { left: -2px; bottom: -6px; width: calc(100% + 4px); height: 10px; }
+  .strike > svg { left: -4px; top: 54%; width: calc(100% + 8px); height: 12px; transform: translateY(-50%); }
+  h1 .circ > svg { left: -14px; top: -2px; width: calc(100% + 28px); height: calc(100% + 6px); }
+  h1 .ink path { stroke-width: 2.6; }
+  .note { font-family: var(--hand); font-weight: 500; color: var(--pen); line-height: 1.05; transform: rotate(-3deg); transform-origin: left top; transition: opacity .6s ease .8s, transform .6s ease .8s; }
+  .rv:not(.on) .ink path, .rv:not(.on) .pen path:not(.base), .rv.doodle:not(.on) path { stroke-dashoffset: 1; }
+  .rv:not(.on) .note { opacity: 0; transform: rotate(-3deg) translateY(6px); }
+
+  /* ---------- Dark bands ---------- */
+  .dark { background: var(--dark); color: #fff; }
+  .statement { padding: 6rem 0 6.5rem; font-family: var(--serif); font-size: clamp(1.9rem, 3.2vw, 2.7rem); line-height: 1.08; max-width: 58rem; }
+
+  /* ---------- Grey split section ---------- */
+  .grey { background: var(--grey); }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 5rem; align-items: center; padding: 6.5rem 0 4.5rem; }
+  h2.h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.75rem, 2.4vw, 2rem); line-height: 1.05; color: var(--ink); max-width: 22ch; }
+  .steps { margin-top: 2.75rem; list-style: none; padding: 0; }
+  .steps li { position: relative; padding: 1.4rem 0 1.4rem 2.1rem; border-bottom: 1px solid #d9dce0; }
+  .steps li:first-child { padding-top: 0; }
+  .steps li::before { content: ""; position: absolute; left: .3rem; top: 1.95rem; width: 7px; height: 7px; border-radius: 50%; background: #a8adb3; }
+  .steps li:first-child::before { top: .55rem; background: var(--pen); }
+  .steps h3 { font-size: 1.2rem; font-weight: 500; line-height: 1.35; color: var(--ink); }
+  .steps p { margin-top: .5rem; font-size: 1rem; line-height: 1.4; max-width: 30rem; }
+  .split .cta { margin-top: 2.5rem; }
+
+  /* Watercolor frame with a law page inside */
+  .frame {
+    position: relative; padding: 2.75rem 2.5rem; border-radius: 22px;
+    background-color: #a9c9e3;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .42  0 0 0 0 .62  0 0 0 0 .80  0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23w)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 -.1'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+    background-size: cover, 220px;
+  }
+  .doc { position: relative; background: #fff; border-radius: 10px; padding: 1.6rem 1.6rem 1.4rem; box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 12px 30px -14px rgba(20, 40, 70, .35); }
+  .doc-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: .9rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); font-size: .8rem; color: #666; }
+  .doc-top b { font-weight: 600; color: var(--ink); }
+  .law { font-family: var(--serif); font-size: 1.02rem; line-height: 1.6; color: #1d1d1d; }
+  .law .head { font-weight: 500; margin-bottom: .45rem; }
+  .law + .law { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px dashed var(--line); }
+  .doc .note { font-size: 1.45rem; }
+  .doc .n1 { position: absolute; right: -1.2rem; top: -1.9rem; transform: rotate(4deg); background: #fff; padding: .15rem .6rem; border-radius: 8px; box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .35); }
+  .doc.rv:not(.on) .n1 { transform: rotate(4deg) translateY(6px); }
+  .doc .n2 { display: block; margin-top: .5rem; }
+
+  .tag { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 500; color: var(--ok); white-space: nowrap; }
+  .tag::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: currentColor; }
+
+  /* Stats row */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); padding: 1rem 0 0; }
+  .stat { padding: .5rem 2.5rem 0; border-left: 1px solid #d3d6da; }
+  .stat:first-child { padding-left: 0; border-left: 0; }
+  .stat .num { font-family: var(--serif); font-size: clamp(2.6rem, 4vw, 3.3rem); line-height: 1; letter-spacing: -.02em; color: var(--ink); }
+  .stat p { margin-top: 1.1rem; font-size: 1rem; line-height: 1.4; max-width: 15rem; }
+  .source { padding: 3.25rem 0 4.5rem; text-align: center; font-size: .82rem; color: var(--fade); }
+
+  /* ---------- Findings: staggered cards ---------- */
+  .findings { padding: 7rem 0 7rem; }
+  .cards { margin-top: 3.5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; align-items: stretch; }
+  .col { display: flex; flex-direction: column; }
+  .col:nth-child(1) { padding-top: 5.5rem; }
+  .col:nth-child(3) { padding-top: 8.5rem; }
+  .card { background: var(--grey); border-radius: 12px; padding: 1.4rem 1.4rem 1.25rem; }
+  .card h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-height: 1.15; color: var(--ink); }
+  .card > p { margin-top: .7rem; font-size: .95rem; line-height: 1.45; }
+  .excerpt { margin-top: 1rem; padding: .9rem 1rem; background: #fff; border-radius: 8px; font-family: var(--serif); font-size: .98rem; line-height: 1.6; color: #1d1d1d; }
+  .excerpt b { font-weight: 500; }
+  .card .note { display: block; margin-top: .7rem; font-size: 1.35rem; }
+  .card .foot { margin-top: 1rem; display: flex; justify-content: space-between; align-items: center; gap: .75rem; font-size: .85rem; }
+  .card .foot a { color: #555; }
+  .card .foot a:hover { color: var(--ink); }
+  .card .foot .links2 { display: flex; gap: .9rem; flex-wrap: wrap; justify-content: flex-end; }
+  .card .case { margin-top: 1rem; padding: .8rem .95rem; background: #fff; border-left: 2px solid var(--pen); border-radius: 0 8px 8px 0; font-size: .9rem; line-height: 1.5; }
+  .stem { flex: 1; min-height: 3rem; margin-left: 1.6rem; border-left: 1px dashed #b9bdc2; }
+  .chip { align-self: flex-start; display: inline-flex; align-items: center; gap: .55rem; padding: .45rem .9rem .45rem .45rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: .88rem; color: var(--ink); text-decoration: none; }
+  .chip i { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--grey); font-family: var(--serif); font-size: .85rem; }
+  a.chip:hover { border-color: var(--ink); }
+  .card.more { background: var(--dark); color: #e6e6e6; }
+  .card.more h3 { color: #fff; }
+  .card.more .pill { margin-top: 1.25rem; background: #fff; color: var(--ink); border-color: #fff; }
+  .card.more .pill:hover { background: #e6e6e6; }
+
+  /* ---------- Dark "is it real" ---------- */
+  .real { padding: 6.5rem 0 7rem; }
+  .real h2.h2 { color: #fff; font-size: clamp(1.9rem, 3.2vw, 2.7rem); max-width: 30ch; }
+  .cols3 { margin-top: 4rem; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .cols3 > div { padding: 0 2.25rem; border-left: 1px solid var(--line-dark); }
+  .cols3 > div:first-child { padding-left: 0; border-left: 0; }
+  .cols3 h3 { display: flex; align-items: center; gap: .55rem; font-size: 1.2rem; font-weight: 500; line-height: 1.3; }
+  .cols3 h3 .sq { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+  .cols3 p { margin-top: .8rem; font-size: 1rem; line-height: 1.45; color: #cfd2d5; }
+  .bar { margin-top: 4.5rem; }
+  .bar .track { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: #333; }
+  .cols3 .big { margin: 0 0 1.1rem; font-family: var(--serif); font-variation-settings: "opsz" 22; font-size: clamp(2.6rem, 4vw, 3.3rem); line-height: 1; letter-spacing: -.02em; color: #fff; }
+  .bar .track { gap: 3px; }
+  .bar .ok { width: 4.54%; background: #3f9b5e; }
+  .bar .no { width: 48.51%; background: #d9822b; }
+  .bar .weak { width: 46.95%; background: #6b7075; }
+  .bar .legend { margin-top: .9rem; display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; font-size: .85rem; color: #b8bcc0; }
+  .bar .legend span { display: inline-flex; align-items: center; gap: .45rem; }
+  .bar .legend i { width: 8px; height: 8px; border-radius: 2px; }
+  .real .self { margin-top: 2.25rem; max-width: 46rem; font-size: 1rem; line-height: 1.5; color: #cfd2d5; }
+  .real .self a { color: #fff; }
+
+  .band .stats { padding: 5.5rem 0 0; }
+  .dark .stat { border-left-color: var(--line-dark); }
+  .dark .stat .num { color: #fff; }
+  .dark .stat p { color: #cfd2d5; }
+  .dark .source { padding: 2.75rem 0 0; color: var(--fade-dark); }
+  .dark .source a { color: #cfd2d5; }
+  .story { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 4rem; align-items: center; margin-top: 4.5rem; padding: 5rem 0 6.5rem; border-top: 1px solid var(--line-dark); }
+  .story .statement { padding: 0; }
+  .story { scroll-margin-top: 5rem; }
+  .people { display: grid; gap: .9rem; }
+  .person { margin: 0; display: grid; grid-template-columns: 4.75rem 1fr; gap: 1.1rem; align-items: start; padding: 1.2rem 1.25rem; background: #2a2c2e; border-radius: 12px; }
+  .person .ph { width: 4.75rem; height: 4.75rem; border-radius: 50%; overflow: hidden; background: #3a3d3f; }
+  .person .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .person b { display: block; font-family: var(--serif); font-variation-settings: "opsz" 22; font-weight: 400; font-size: 1.25rem; line-height: 1.15; color: #fff; }
+  .person .role { display: block; margin-top: .25rem; font-size: .88rem; color: var(--fade-dark); }
+  .person p { margin-top: .55rem; font-size: .92rem; line-height: 1.45; color: #cfd2d5; }
+  .person a { display: inline-block; margin-top: .55rem; font-size: .86rem; color: #cfd2d5; }
+  .person a:hover { color: #fff; }
+
+  /* ---------- Final CTA card ---------- */
+  .end { padding: 6rem 0; }
+  .cta-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 3rem; align-items: center; padding: 5rem 3.25rem; background: #fff; border-radius: 40px; }
+  .cta-card h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 3.2vw, 2.7rem); line-height: 1.05; color: var(--ink); }
+  .cta-card p { margin-top: 1.2rem; max-width: 32rem; font-size: 1.05rem; line-height: 1.5; }
+  .cta-card .btns { margin-top: 2rem; display: flex; gap: .6rem; flex-wrap: wrap; }
+  .cta-card .lic { margin-top: 1.5rem; font-size: .85rem; color: var(--fade); }
+  .doodle { width: 100%; max-width: 22rem; justify-self: center; overflow: visible; }
+  .doodle path { stroke-width: 3.6; }
+  .doodle text { font-family: var(--hand); font-size: 30px; fill: var(--pen); transition: opacity .6s ease 1.2s; }
+  .rv.doodle:not(.on) text { opacity: 0; }
+
+  footer { border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 2rem; padding: 2.25rem 0 3rem; font-size: .85rem; line-height: 1.55; color: #666; }
+  footer p { max-width: 40rem; }
+  footer nav { display: flex; gap: 1.5rem; white-space: nowrap; }
+  footer a { color: #444; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .rv:not(.on) .ink path, .rv:not(.on) .pen path:not(.base), .rv.doodle:not(.on) path { stroke-dashoffset: 0; }
+    .rv:not(.on) .note, .rv.doodle:not(.on) text { opacity: 1; }
+    .tiles.rv:not(.on) img { opacity: 1; transform: none; }
+    .ink path, .pen path, .doodle path, .note, .doodle text { transition: none; }
+  }
+
+  @media (max-width: 1000px) {
+    :root { --wrap: min(100% - 3rem, 76rem); }
+    .links { display: none; }
+    .split { grid-template-columns: 1fr; gap: 3.5rem; }
+    .cards { grid-template-columns: 1fr; gap: 0; }
+    .col:nth-child(n) { padding-top: 0; }
+    .col + .col { margin-top: 1.25rem; }
+    .stem { min-height: 1.25rem; }
+    .cta-card { grid-template-columns: 1fr; padding: 3rem 1.75rem; border-radius: 28px; }
+    .doodle { max-width: 16rem; justify-self: start; }
+    .story { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+  @media (max-width: 700px) {
+    :root { --wrap: min(100% - 2.5rem, 76rem); }
+    .nav .wrap { gap: 1rem; }
+    .nav .right .ghost { display: none; }
+    .logo { font-size: 1.4rem; }
+    .hero { padding: 4rem 0 4.5rem; }
+    .sub { font-size: 1.02rem; }
+    .ask { margin-top: 3rem; }
+    .tiles { grid-template-columns: 1fr 1fr; }
+    .tile { min-height: 8rem; font-size: .9rem; }
+    .tile img { width: 6rem; height: 3.6rem; }
+    .statement { padding: 4rem 0 4.5rem; }
+    .split { padding: 4.5rem 0 3.5rem; }
+    .frame { padding: 2.25rem 1rem 1.25rem; border-radius: 16px; }
+    .doc { padding: 1.2rem 1.1rem 1.1rem; }
+    .doc .n1 { right: -.25rem; top: -1.6rem; font-size: 1.25rem; }
+    .stats { grid-template-columns: 1fr; }
+    .stat, .stat:first-child { padding: 1.5rem 0; border-left: 0; border-top: 1px solid #d3d6da; }
+    .stat:first-child { border-top: 0; padding-top: 0; }
+    .dark .stat { border-top-color: var(--line-dark); }
+    .band .stats { padding-top: 3.5rem; }
+    .story { margin-top: 3rem; padding: 3rem 0 4.5rem; }
+    .findings { padding: 4.5rem 0; }
+    .real { padding: 4.5rem 0 5rem; }
+    .cols3 { grid-template-columns: 1fr; margin-top: 2.5rem; }
+    .cols3 > div, .cols3 > div:first-child { padding: 1.5rem 0; border-left: 0; border-top: 1px solid var(--line-dark); }
+    .cols3 > div:first-child { border-top: 0; padding-top: 0; }
+    .end { padding: 3.5rem 0; }
+    footer .wrap { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="pen-tex" x="-10%" y="-30%" width="120%" height="160%">
+    <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="2" result="wob"/>
+    <feDisplacementMap in="SourceGraphic" in2="wob" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="9" result="grain"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.55" result="mask"/>
+    <feComposite in="rough" in2="mask" operator="in"/>
+  </filter>
+  <filter id="hand-tex" x="-5%" y="-10%" width="110%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="5" result="grain"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.55" result="mask"/>
+    <feComposite in="SourceGraphic" in2="mask" operator="in" result="g"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="1" result="wob"/>
+    <feDisplacementMap in="g" in2="wob" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="ltlaw, į pradžią">ltlaw<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C 22 2, 48 7, 70 4 S 92 3, 98 5"/></svg></a>
+    <nav class="links" aria-label="Puslapiai">
+      <a href="./" aria-current="page">Pradžia</a>
+      <a href="radiniai.html">Radiniai</a>
+      <a href="metodika.html">Metodika</a>
+    </nav>
+    <div class="right">
+      <!-- TODO: nuoroda veiks, kai repozitorija bus vieša -->
+      <a class="pill ghost" href="https://github.com/MykolasMi/lithuanian-law">GitHub</a>
+      <a class="pill" href="radiniai.html">Visos klaidos</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="rv">Radome <span class="ink circ" style="--d:.5s">klaidų<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M34 9 C 86 -1, 172 3, 194 24 C 208 42, 150 58, 92 56 C 32 54, 3 45, 6 28 C 9 14, 44 5, 76 4"/></svg></span> Lietuvos įstatymuose</h1>
+      <p class="sub">Per savaitgalį su dirbtiniu intelektu perskaitėme visus galiojančius Lietuvos įstatymus ir kodeksus, apie 30 000 puslapių. Radome 13 488 galimas klaidas.</p>
+
+      <p class="ask">Ką radome?</p>
+      <div class="tiles rv">
+        <a class="tile" href="radiniai.html">
+          <img src="img/icons/panaikinti.webp" alt="" width="120" height="72" loading="lazy" style="--i:0">
+          Nuorodos į panaikintus straipsnius
+        </a>
+        <a class="tile" href="radiniai.html">
+          <img src="img/icons/terminas.webp" alt="" width="120" height="72" loading="lazy" style="--i:1">
+          Terminai, kurių niekur nėra
+        </a>
+        <a class="tile" href="radiniai.html">
+          <img src="img/icons/prieciai.webp" alt="" width="120" height="72" loading="lazy" style="--i:2">
+          Taisyklės, kurios prieštarauja viena kitai
+        </a>
+        <a class="tile" href="radiniai.html">
+          <img src="img/icons/etar.webp" alt="" width="120" height="72" loading="lazy" style="--i:3">
+          Klaidos oficialiame e-tar tekste
+        </a>
+      </div>
+      <div class="cta"><a class="pill lg" href="radiniai.html">Žiūrėti visas klaidas</a></div>
+    </div>
+  </section>
+
+  <!-- Figures and who we are -->
+  <section class="dark band">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat rv"><div class="num"><span class="ink under" style="--d:.4s">7,4 mln.<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></span></div><p>žodžių perskaitė dirbtinis intelektas, kiekvieną du kartus</p></div>
+        <div class="stat"><div class="num">164 970</div><p>kitų teisės aktų nuorodas sutikrino programa</p></div>
+        <div class="stat"><div class="num">13 488</div><p>vietų pažymėjome kaip galimas klaidas, 613 iš jų jau sutikrinome su tekstu</p></div>
+      </div>
+      <p class="source">Įstatymų redakcijos iš e-tar.lt (2026 m. gruodžio 11–13 d.), kiti teisės aktai iš registro atvirų duomenų (gruodžio 15 d.). <a href="metodika.html">Kaip tai padarėme</a></p>
+      <div class="story" id="mes">
+        <p class="statement rv">Esame du studentai. <span class="fade">Įstatymus rengia ir tikrina žmonės, kuriems už tai moka. Bet viena klaida Civiliniame kodekse stovi <span class="ink under" style="--d:.5s">nuo 2017 metų<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7 C 50 2, 90 11, 130 6 S 185 5, 198 8"/></svg></span>, ir jos iki šiol niekas nepataisė. Mums prireikė savaitgalio.</span></p>
+          <div class="people">
+            <figure class="person">
+              <div class="ph"><img src="img/autoriai/gontier.webp" alt="Andrius Viljamas Gontier" width="88" height="88" loading="lazy"></div>
+              <figcaption>
+                <b>Andrius Viljamas Gontier</b>
+                <span class="role">Teisės studentas, jaunesnysis teisininkas</span>
+                <p>Atsakingas už teisinę pusę: kaip skirstyti radinius ir kurie iš jų tikrai yra klaidos.</p>
+                <a href="https://www.linkedin.com/in/andrius-viljamas-gontier/" rel="noopener">LinkedIn</a>
+              </figcaption>
+            </figure>
+            <figure class="person">
+              <div class="ph"><img src="img/autoriai/miskinis.webp" alt="Mykolas Miškinis" width="88" height="88" loading="lazy"></div>
+              <figcaption>
+                <b>Mykolas Miškinis</b>
+                <span class="role">Kuria produktus su dirbtiniu intelektu</span>
+                <p>Sukūrė sistemą, kuri perskaitė visus 908 įstatymus ir sutikrino 164 970 kitų aktų nuorodas.</p>
+                <a href="https://www.linkedin.com/in/mykolas-miskinis/" rel="noopener">LinkedIn</a>
+              </figcaption>
+            </figure>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How -->
+  <section class="grey" id="kaip">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2 class="h2">Kaip dviem studentams tai pavyko? <span class="fade">Skaitė dirbtinis intelektas, bet jo žodžiu netikėjome.</span></h2>
+          <ul class="steps">
+            <li>
+              <h3>Paėmėme oficialius tekstus</h3>
+              <p>Visų 908 galiojančių įstatymų ir kodeksų redakcijas parsisiuntėme iš Teisės aktų registro (e-tar.lt).</p>
+            </li>
+            <li>
+              <h3>Dirbtinis intelektas perskaitė viską du kartus</h3>
+              <p>Abu kartus skaitė nuo pirmo iki paskutinio straipsnio, nežinodamas, ką rado anksčiau. Kiekvieną pažymėtą vietą dar perskaitė antras skaitytojas, matydamas visą straipsnį.</p>
+            </li>
+            <li>
+              <h3>Programa sutikrino nuorodas</h3>
+              <p>164 970 kitų teisės aktų nuorodas programa palygino su registro duomenimis: ar cituojamas straipsnis dar yra ir ar jis buvo, kai aktas priimtas. Čia nieko nespėliojama.</p>
+            </li>
+            <li>
+              <h3>Svarbiausius sutikrinome su oficialiu tekstu</h3>
+              <p>613 radinių sutikrinome su e-tar tekstu ir registro duomenimis. Prie kiekvieno yra nuoroda į tą pačią redakciją, tad galite patikrinti patys.</p>
+            </li>
+          </ul>
+          <div class="cta"><a class="pill" href="metodika.html">Visa metodika</a> <a class="pill ghost" href="radiniai.html">Žiūrėti klaidas</a></div>
+        </div>
+
+        <div class="frame">
+          <div class="doc rv">
+            <div class="doc-top"><span><b>Civilinis kodeksas</b>, galiojanti redakcija</span><span class="tag">Patikrinta</span></div>
+            <div class="law">
+              <p class="head">3.38 straipsnis. Asmenys, turintys teisę pareikšti ieškinį dėl santuokos pripažinimo negaliojančia pažeidus jos sudarymo sąlygas</p>
+              <p>5. Reikalauti pripažinti santuoką negaliojančia šio kodekso <span class="ink circ" style="--d:.4s">3.21 straipsnio 3 dalyje<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 6 C 90 -2, 176 2, 195 16 C 207 30, 150 39, 92 38 C 30 37, 2 31, 5 19 C 8 9, 40 4, 70 3"/></svg></span> numatytu pagrindu turi teisę sutuoktinis, kuriam iki santuokos sudarymo nebuvo praneštas ligos faktas.</p>
+            </div>
+            <div class="law">
+              <p><span class="ink strike" style="--d:1.1s">3.21 straipsnis.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 12 C 60 7, 140 14, 198 7"/></svg></span> Neteko galios nuo 2017-01-01</p>
+              <span class="note n2">o nuoroda į jį liko</span>
+            </div>
+            <span class="note n1">3.21 straipsnio nėra nuo 2017 m.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Findings -->
+  <section class="findings" id="radome">
+    <div class="wrap">
+      <h2 class="h2" style="max-width:26ch">Ką radome? <span class="fade">Štai du pavyzdžiai iš svarbiausių kodeksų.</span></h2>
+
+      <div class="cards">
+        <div class="col">
+          <article class="card rv">
+            <h3>Sutartis, kuri galioja, nors neturėtų</h3>
+            <p>Sutartį galima sudaryti su sąlyga, pavyzdžiui: „pirksiu tavo butą, jei bankas duos paskolą“. Kas, jei jau tą dieną aišku, kad paskolos nebus? Tame pačiame straipsnyje 3 dalis panašiu atveju sako, kad sutartis negalioja. O 2 dalis sako priešingai: sutartis galioja, lyg sąlygos nebūtų, ir butą pirkti reikia.</p>
+            <div class="excerpt"><b>1.68 straipsnis. Kitos sąlyginio sandorio pasekmės</b><br>2. Jeigu sandorio sudarymo metu buvo aišku, kad sąlygos neatsiras, tai sandoris laikomas <span class="ink circ" style="--d:.3s">besąlyginiu<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 6 C 90 -2, 176 2, 195 16 C 207 30, 150 39, 92 38 C 30 37, 2 31, 5 19 C 8 9, 40 4, 70 3"/></svg></span>, kai ta sąlyga atidedamoji…<br>3. Jeigu atidedamosios sąlygos objektyviai negali būti, tai sandoris yra <span class="ink under" style="--d:.9s">niekinis<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></span>…</div>
+            <span class="note">panašus atvejis, priešingas atsakymas</span>
+            <p class="case">Šiuo straipsniu teismas rėmėsi SEB banko byloje. Bankas sutiko sujungti įkeistus sklypus tik su sąlyga, kad liks pirmas eilėje atgauti skolą. Sąlyga neišsipildė, bet apeliacinis teismas 2013 m. sutikimą pripažino besąlyginiu, ir bankas pralaimėjo. Tik Aukščiausiasis Teismas 2014 m. tą sprendimą panaikino. Straipsnio tekstas nepataisytas iki šiol.</p>
+            <div class="foot"><span class="tag">Patikrinta</span><span class="links2"><a href="https://liteko.teismai.lt/viesasprendimupaieska/tekstas.aspx?id=4cd7966a-0827-42ed-912a-94ea670bfd82">Teismo nutartis</a><a href="https://www.e-tar.lt/portal/lt/legalAct/TAR.8A39C83848CB/asr">Tekstas e-tar.lt</a></span></div>
+          </article>
+          <div class="stem"></div>
+          <span class="chip"><i>§</i>Civilinis kodeksas</span>
+        </div>
+
+        <div class="col">
+          <article class="card rv">
+            <h3>Kiek valandų darbų verta arešto para?</h3>
+            <p>Baudžiamajame kodekse yra lentelė, kaip vieną bausmę pakeisti kita, panašiai kaip valiutų kursai. Pagal vieną eilutę arešto para lygi 9 valandoms viešųjų darbų. Bet jei skaičiuotume per baudą arba per laisvės apribojimą, išeina 12.</p>
+            <div class="excerpt">2) viena arešto para prilyginama: a) šešių MGL dydžio baudai (1:6); b) <span class="ink circ" style="--d:.3s">devynioms viešųjų darbų valandoms<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 6 C 90 -2, 176 2, 195 16 C 207 30, 150 39, 92 38 C 30 37, 2 31, 5 19 C 8 9, 40 4, 70 3"/></svg></span> (1:9)…<br>4) vieno MGL dydžio bauda prilyginama <span class="ink under" style="--d:.9s">dviem viešųjų darbų valandoms<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></span>.</div>
+            <span class="note">6 × 2 = 12, o ne 9</span>
+            <p>Nuo to priklauso, kiek žmogus atsėdės. Kai teismas sudeda bausmes, 90 valandų viešųjų darbų pagal šią eilutę virsta 10 parų arešto. Pagal likusią lentelę būtų 7,5 paros.</p>
+            <div class="foot"><span class="tag">Patikrinta</span><a href="https://www.e-tar.lt/portal/lt/legalAct/TAR.2B866DFF7D43/asr">Tekstas e-tar.lt</a></div>
+          </article>
+          <div class="stem"></div>
+          <span class="chip"><i>§</i>Baudžiamasis kodeksas</span>
+        </div>
+
+        <div class="col">
+          <article class="card more">
+            <h3>Ir dar tūkstančiai kitų</h3>
+            <p>Iš viso pažymėjome 13 488 vietas, 613 iš jų jau patikrinome. Visas galite peržiūrėti, ieškoti pagal įstatymą ir patikrinti patys.</p>
+            <a class="pill" href="radiniai.html">Žiūrėti visas klaidas</a>
+          </article>
+          <div class="stem"></div>
+          <a class="chip" href="radiniai.html"><i>§</i>Visi radiniai</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Is it real -->
+  <section class="dark" id="tikra">
+    <div class="wrap real">
+      <h2 class="h2">Ar visa tai tikra? <span class="fade">Patikrinome ne viską. Patikrinti kiekvieną vietą kainuoja nemažai, o mes esame du studentai, ne institucija.</span></h2>
+      <div class="cols3">
+        <div>
+          <p class="big">613</p>
+          <h3><span class="sq" style="background:#3f9b5e"></span>Patikrinta</h3>
+          <p>Sutikrinta su oficialiu tekstu: nurodytos vietos nėra, ji panaikinta arba datos nesutampa.</p>
+        </div>
+        <div>
+          <p class="big">6 543</p>
+          <h3><span class="sq" style="background:#d9822b"></span>Tikėtina klaida</h3>
+          <p>Du atskiri patikrinimai sutaria, kad tai klaida, bet žmogus dar nežiūrėjo. Dalis jų pasirodys ne klaidos.</p>
+        </div>
+        <div>
+          <p class="big">6 332</p>
+          <h3><span class="sq" style="background:#6b7075"></span>Reikia pažiūrėti</h3>
+          <p>Silpnesnis ženklas: antras skaitytojas abejojo arba programa negalėjo patikrinti. Čia bus daug ne klaidų.</p>
+        </div>
+      </div>
+      <div class="bar" aria-label="Iš 13 488 pažymėtų vietų: 613 patikrinta, 6 543 tikėtinos klaidos, 6 332 reikia pažiūrėti">
+        <div class="track"><span class="ok"></span><span class="no"></span><span class="weak"></span></div>
+        <div class="legend"><span><i style="background:#3f9b5e"></i>Patikrinta 613</span><span><i style="background:#d9822b"></i>Tikėtina klaida 6 543</span><span><i style="background:#6b7075"></i>Reikia pažiūrėti 6 332</span></div>
+      </div>
+      <p class="self">Tai ne teisinė išvada. Prie kiekvienos vietos yra nuoroda į įstatymo tekstą e-tar.lt, tad kiekvieną galite patikrinti patys. <a href="radiniai.html">Žiūrėti visas</a></p>
+    </div>
+  </section>
+
+  <!-- Help -->
+  <section class="grey end" id="padeti">
+    <div class="wrap">
+      <div class="cta-card">
+        <div>
+          <h2>Norite padėti?</h2>
+          <p>Jei radote klaidą, kurios mes nepastebėjome, ar manote, kad kuris nors mūsų radinys neteisingas, parašykite mums arba pataisykite GitHub'e. Ypač laukiame teisininkų ir teisės studentų.</p>
+          <div class="btns">
+            <!-- TODO: įrašyti el. pašto adresą -->
+            <a class="pill lg" href="#padeti">Parašyti mums</a>
+            <a class="pill ghost lg" href="https://github.com/MykolasMi/lithuanian-law">Kodas GitHub'e</a>
+          </div>
+          <p class="lic">Kodas atviras (MIT licencija), duomenys irgi (CC BY 4.0). Naudokite, tik paminėkite, iš kur paėmėte.</p>
+        </div>
+        <svg class="doodle rv" viewBox="0 0 320 240" aria-hidden="true">
+          <path pathLength="1" style="--d:.2s" d="M60 70 C 70 30, 200 10, 262 52 C 318 92, 270 176, 170 186 C 80 194, 22 150, 40 100 C 50 72, 90 58, 120 56"/>
+          <path pathLength="1" style="--d:1s" d="M150 120 L 162 134 L 190 98"/>
+          <text x="96" y="232">ir jūs galite</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>ltlaw – ne valstybės projektas ir ne teisinė konsultacija. Įstatymų tekstai paimti iš Teisės aktų registro (e-tar.lt).</p>
+    <nav aria-label="Apačia">
+      <a href="radiniai.html">Visos klaidos</a>
+      <a href="metodika.html">Metodika</a>
+      <a href="https://github.com/MykolasMi/lithuanian-law">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Draw the red pen marks when each block comes into view.
+  (function () {
+    var els = document.querySelectorAll(".rv");
+    if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("on"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -12% 0px" });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
